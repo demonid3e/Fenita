@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Print Prices · Fenita Photography Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  /* Styled to match fenita.co.uk — warm ivory, elegant serif, slate pills. */
+  :root{
+    --bg:#F8F4EC; --surface:#FFFFFF; --surface-2:#FDFBF7;
+    --ink:#2E2C2A; --muted:#716C64; --line:#E5DDCF;
+    --accent:#4C505A; --accent-hover:#3E424B; --accent-soft:#F1EADD;
+    --panel:#F8F4EC; --panel-ink:#2E2C2A; --panel-muted:#716C64;
+    --warn:#6E5B3E; --warn-soft:#F5EEDD;
+    --good:#4C5A4C; --good-soft:#ECEFEA;
+    --radius:52px;
+    --shadow:0 12px 40px rgba(46,44,42,.05);
+    --serif-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --serif-body:"EB Garamond",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--serif-body);
+    font-size:18px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent-soft)}
+  button,select,input{font:inherit}
+  button,select,summary{min-height:44px}
+  button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{position:relative;max-width:840px;margin:0 auto;padding:44px 18px 48px}
+
+  /* Centred wordmark, as on the site */
+  header{text-align:center;margin:4px 0 34px}
+  .wordmark{font-family:var(--serif-display);font-weight:500;
+    font-size:clamp(3.2rem,11vw,4.4rem);line-height:1;letter-spacing:.02em;color:var(--ink)}
+  .wordmark-sub{margin-top:10px;font-size:.78rem;font-weight:600;
+    letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--muted)}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 22px}
+  .ornament .rule{width:88px;height:1px;background:var(--line)}
+  .ornament .diamond{width:7px;height:7px;transform:rotate(45deg);
+    border:1px solid #C9BBA0;background:var(--bg);flex:none}
+  h1{font-family:var(--serif-display);font-style:italic;font-weight:500;
+    font-size:clamp(1.75rem,5.5vw,2.2rem);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+  .sub{color:var(--muted);margin:0 auto;font-size:1.06rem;max-width:560px}
+  .sub strong{color:var(--ink);font-weight:600}
+
+  .card{background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:clamp(28px,5vw,44px)}
+  .card + .card{margin-top:26px}
+  .card h2{font-family:var(--serif-display);font-weight:500;font-size:2rem;
+    line-height:1.2;margin:0;text-align:center}
+  .card .hint{color:var(--muted);font-style:italic;font-size:1.04rem;
+    margin:6px 0 26px;text-align:center}
+
+  .pickers{display:grid;gap:20px}
+  @media(min-width:720px){.pickers{grid-template-columns:1fr 1fr 1fr}}
+  .field label{display:flex;align-items:baseline;justify-content:center;gap:8px;
+    font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:10px;text-align:center}
+  .step{font-family:var(--serif-display);font-style:italic;font-weight:500;
+    font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--accent)}
+  .step::after{content:"."}
+  .select-wrap{position:relative}
+  select{
+    width:100%;appearance:none;-webkit-appearance:none;
+    background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line);border-radius:999px;
+    padding:14px 46px 14px 22px;font-size:1.06rem;font-weight:500;cursor:pointer;
+    transition:border-color .2s ease;
+  }
+  select:hover:not(:disabled){border-color:#D8CDB8}
+  select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+  select:disabled{opacity:.5;cursor:not-allowed}
+  .chev{position:absolute;right:20px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);display:flex}
+
+  /* Price panel — soft ivory inset, centred, arch picture frame */
+  .price-panel{
+    margin-top:30px;background:var(--panel);color:var(--panel-ink);
+    border:1px solid var(--line);border-radius:42px;
+    padding:clamp(28px,5vw,40px);text-align:center;
+  }
+  .price-panel .empty{color:var(--panel-muted);font-style:italic;font-size:1.12rem;
+    margin:0;padding:18px 6px}
+  .price-layout{display:flex;flex-direction:column;align-items:center;gap:22px}
+  /* Picture area for the selected product. To add a supplier photo later,
+     drop the file in assets/ and set image:"assets/<file>" on the product
+     (or category) in DATA below — it fills this same arch frame. */
+  .pic{flex:none;width:150px;min-height:188px;overflow:hidden;position:relative;
+    border-radius:999px 999px 28px 28px;
+    background:var(--surface);border:1px dashed #D9CFBB}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pic-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:8px;color:var(--panel-muted);text-align:center;padding:16px 12px}
+  .pic-placeholder .initials{font-family:var(--serif-display);font-size:2.5rem;font-weight:500;
+    color:var(--ink);line-height:1}
+  .pic-placeholder .pic-caption{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .price-main{width:100%;min-width:0}
+  .price-name{font-family:var(--serif-display);font-size:clamp(1.8rem,5.5vw,2.2rem);
+    font-weight:500;line-height:1.2;margin:0}
+  .price-variant{color:var(--panel-muted);font-size:.8rem;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0}
+  .price-big{font-family:var(--serif-display);font-size:clamp(3.4rem,12vw,4.6rem);
+    font-weight:500;line-height:1;margin-top:14px;white-space:nowrap}
+  .price-note{color:var(--panel-muted);font-style:italic;font-size:1.05rem;
+    max-width:540px;margin:20px auto 0;border-top:1px solid var(--line);padding-top:18px}
+  .price-note:empty{display:none}
+
+  .add-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-top:26px}
+  .qty-label{font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);
+    border-radius:999px;overflow:hidden;background:var(--surface-2)}
+  .qty button{width:50px;height:52px;border:0;background:transparent;color:var(--ink);
+    font-family:var(--serif-display);font-size:1.5rem;font-weight:500;cursor:pointer}
+  .qty button:disabled{opacity:.35;cursor:not-allowed}
+  .qty output{min-width:42px;text-align:center;font-weight:600;font-size:1.1rem}
+  .add-btn{
+    flex:1;min-width:220px;max-width:360px;height:56px;border:0;border-radius:999px;cursor:pointer;
+    background:var(--accent);color:#fff;font-weight:600;font-size:1.1rem;letter-spacing:.03em;
+    padding:0 36px;transition:background .2s ease;
+  }
+  .add-btn:hover:not(:disabled){background:var(--accent-hover)}
+  .add-btn:disabled{opacity:.45;cursor:not-allowed}
+  .line-preview{width:100%;color:var(--muted);font-style:italic;font-size:1.04rem;margin:0;text-align:center}
+  .line-preview strong{color:var(--ink);font-weight:600}
+
+  /* Search across all categories */
+  .search-card .hint{margin-bottom:18px}
+  .search-label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink);margin-bottom:10px;text-align:center}
+  .search-wrap{position:relative;max-width:560px;margin:0 auto}
+  .search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);
+    color:var(--muted);display:flex;pointer-events:none}
+  .search-input{width:100%;min-height:58px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+    padding:14px 56px 14px 50px;font-size:1.12rem;text-align:left;
+    transition:border-color .2s ease}
+  .search-input::placeholder{color:var(--muted);font-style:italic}
+  .search-input:hover{border-color:#D8CDB8}
+  .search-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+  .search-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;min-height:40px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    font-size:1.15rem;line-height:1;cursor:pointer;
+    transition:color .2s ease,border-color .2s ease}
+  .search-clear:hover{color:var(--ink);border-color:#D8CDB8}
+  .search-clear[hidden]{display:none}
+  .search-count{color:var(--muted);font-style:italic;font-size:1.04rem;
+    text-align:center;margin:16px 0 0}
+  .search-count:empty{display:none}
+  .search-added{margin:12px auto 0;padding:10px 20px;border-radius:24px;max-width:520px;
+    background:var(--good-soft);color:var(--good);font-style:italic;
+    font-size:1.04rem;text-align:center}
+  .search-added:empty{display:none}
+  .search-group h3{font-family:var(--serif-display);font-weight:500;font-size:1.5rem;
+    line-height:1.2;margin:26px 0 2px;text-align:left}
+  .search-group:first-child h3{margin-top:14px}
+  ul.search-results{list-style:none;margin:0;padding:0}
+  ul.search-results li{display:flex;gap:14px;align-items:center;
+    padding:14px 2px;border-top:1px solid var(--line)}
+  .sr-main{flex:1;min-width:0}
+  .sr-name{font-weight:600;font-size:1.13rem;line-height:1.35}
+  .sr-meta{color:var(--muted);font-size:.98rem}
+  .sr-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .sr-price{font-family:var(--serif-display);font-weight:600;font-size:1.4rem;
+    line-height:1.1;white-space:nowrap}
+  .sr-add-btn{min-width:92px;min-height:46px;border:0;border-radius:999px;cursor:pointer;
+    background:var(--accent);color:#fff;font-weight:600;font-size:1.02rem;
+    letter-spacing:.03em;padding:0 22px;transition:background .2s ease,color .2s ease}
+  .sr-add-btn:hover{background:var(--accent-hover)}
+  .sr-add-btn.is-added{background:var(--good-soft);color:var(--good)}
+  .search-none{color:var(--muted);font-style:italic;font-size:1.06rem;
+    text-align:center;margin:18px 0 4px}
+
+  /* List */
+  .list-head{text-align:center}
+  .clear-btn{background:none;border:0;color:var(--muted);font-style:italic;
+    font-size:1.02rem;cursor:pointer;padding:6px 14px;transition:color .2s ease}
+  .clear-btn:hover{color:var(--ink)}
+  .clear-btn[hidden]{display:none}
+  .empty-list{color:var(--muted);font-style:italic;margin:14px 0 2px;
+    font-size:1.06rem;text-align:center}
+  ul.items{list-style:none;margin:12px 0 0;padding:0}
+  ul.items li{display:flex;gap:14px;align-items:center;padding:16px 4px;border-top:1px solid var(--line)}
+  ul.items li:first-child{border-top:0}
+  .item-main{flex:1;min-width:0}
+  .item-name{font-weight:600;font-size:1.13rem;line-height:1.35}
+  .item-meta{color:var(--muted);font-size:.98rem}
+  .item-total{font-family:var(--serif-display);font-weight:600;font-size:1.4rem;white-space:nowrap}
+  .remove-btn{flex:none;width:38px;height:38px;min-height:38px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+    font-size:1.1rem;cursor:pointer;line-height:1;transition:color .2s ease,border-color .2s ease}
+  .remove-btn:hover{color:var(--ink);border-color:#D8CDB8}
+  .totals{border-top:1px solid var(--line);margin-top:10px;padding-top:24px;text-align:center}
+  .grand{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .grand .label{font-size:.8rem;font-weight:600;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--muted)}
+  .grand .amount{font-family:var(--serif-display);font-size:2.9rem;font-weight:500;line-height:1.1}
+  .min-note{margin:16px auto 0;padding:12px 22px;border-radius:26px;
+    font-size:1.04rem;font-style:italic;max-width:520px}
+  .min-note.warn{background:var(--warn-soft);color:var(--warn)}
+  .min-note.good{background:var(--good-soft);color:var(--good)}
+  .list-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+  .copy-btn,.save-btn{flex:1 1 170px;max-width:250px;height:54px;border-radius:999px;cursor:pointer;
+    font-weight:600;font-size:1.08rem;letter-spacing:.03em;
+    background:var(--surface);color:var(--ink);border:1px solid #CFC4AE;
+    transition:background .2s ease}
+  .copy-btn:hover{background:var(--bg)}
+  .save-btn{background:var(--accent);color:#fff;border:0}
+  .save-btn:hover{background:var(--accent-hover)}
+  .copy-btn:disabled,.save-btn:disabled{opacity:.45;cursor:not-allowed}
+  .client-label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink);margin:22px 0 10px}
+  .client-input{width:100%;max-width:420px;min-height:52px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+    padding:12px 22px;font-size:1.06rem;text-align:center}
+  .client-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+  .editing-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    background:var(--warn-soft);color:var(--warn);border-radius:26px;
+    padding:10px 18px;margin:14px auto 4px;font-style:italic;font-size:1.04rem;max-width:540px}
+  .editing-banner[hidden]{display:none}
+  .cancel-edit-btn{background:none;border:0;color:var(--warn);font-weight:600;font-style:normal;
+    cursor:pointer;padding:4px 10px;min-height:36px;text-decoration:underline}
+  .save-msg{margin:14px auto 0;padding:10px 20px;border-radius:24px;max-width:480px;
+    background:var(--good-soft);color:var(--good);font-style:italic;font-size:1.04rem;text-align:center}
+  .save-msg:empty{display:none}
+  .item-qty{display:inline-flex;align-items:center;gap:2px;margin-top:6px;
+    border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+  .item-qty button{width:36px;height:36px;min-height:36px;border:0;background:transparent;
+    color:var(--ink);font-family:var(--serif-display);font-size:1.25rem;font-weight:500;cursor:pointer}
+  .item-qty button:disabled{opacity:.35;cursor:not-allowed}
+  .item-qty output{min-width:30px;text-align:center;font-weight:600}
+
+  /* Prices / History tabs */
+  .tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 26px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px;max-width:420px;box-shadow:var(--shadow)}
+  .tab-btn{flex:1;min-height:50px;border:0;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--muted);font-weight:600;font-size:1.08rem;
+    letter-spacing:.03em;transition:background .2s ease,color .2s ease}
+  .tab-btn[aria-selected="true"]{background:var(--accent);color:#fff}
+  .tab-btn:hover:not([aria-selected="true"]){color:var(--ink)}
+  .order{border:1px solid var(--line);border-radius:28px;background:var(--surface-2);
+    margin:14px 0;padding:2px 20px 16px;text-align:left}
+  .order>summary{cursor:pointer;list-style:none;padding:16px 0 8px}
+  .order>summary::-webkit-details-marker{display:none}
+  .order-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  .order-client{font-family:var(--serif-display);font-weight:600;font-size:1.45rem;line-height:1.2}
+  .order-total{font-family:var(--serif-display);font-weight:600;font-size:1.45rem;white-space:nowrap}
+  .order-meta{color:var(--muted);font-size:.98rem;margin-top:2px}
+  .status-pill{display:inline-block;border-radius:999px;padding:1px 12px;margin-left:8px;
+    font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+  .status-new{background:var(--warn-soft);color:var(--warn)}
+  .status-done{background:var(--good-soft);color:var(--good)}
+  .order-items{list-style:none;margin:8px 0 0;padding:0}
+  .order-items li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+  .order-items .oi-main{flex:1;min-width:0}
+  .order-items .oi-name{font-weight:600}
+  .order-items .oi-meta{color:var(--muted);font-size:.96rem}
+  .order-items .oi-total{font-family:var(--serif-display);font-weight:600;font-size:1.25rem;white-space:nowrap}
+  .order-edited{color:var(--muted);font-style:italic;font-size:.98rem;margin:10px 0 0}
+  .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .order-actions .s-btn{min-height:46px}
+
+  /* Full list */
+  details.card{padding:0;overflow:hidden}
+  details.card summary{cursor:pointer;font-family:var(--serif-display);font-weight:500;
+    font-size:1.65rem;padding:30px 28px;list-style:none;
+    display:flex;justify-content:center;align-items:center;gap:12px;text-align:center}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary .chev2{color:var(--muted);transition:transform .2s;display:flex}
+  details.card[open] summary .chev2{transform:rotate(180deg)}
+  .browse{padding:0 clamp(24px,5vw,44px) 36px}
+  .browse h3{font-family:var(--serif-display);font-weight:500;font-size:1.75rem;
+    margin:34px 0 2px;text-align:center}
+  .browse h3:first-child{margin-top:6px}
+  .browse h4{margin:22px 0 2px;font-size:1.1rem;font-weight:600;text-align:center}
+  .browse .note{color:var(--muted);font-style:italic;font-size:1rem;margin:0 0 6px;text-align:center}
+  .browse table{width:100%;max-width:560px;margin:8px auto 0;border-collapse:collapse;font-size:1.05rem}
+  .browse td{padding:7px 0;border-bottom:1px solid var(--line)}
+  .browse td:last-child{text-align:right;font-family:var(--serif-display);
+    font-weight:600;font-size:1.22rem;white-space:nowrap;padding-left:20px}
+  .browse tr:last-child td{border-bottom:0}
+
+  footer{color:var(--muted);font-size:1rem;letter-spacing:.04em;text-align:center;margin:34px 8px 0}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+  /* Settings button, panel, confirm dialog, version label */
+  .settings-btn{position:absolute;top:20px;right:18px;z-index:5;display:inline-flex;align-items:center;gap:8px;
+    min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;
+    background:var(--surface);color:var(--ink);border:1px solid #CFC4AE;
+    font-weight:600;font-size:1rem;transition:background .2s ease}
+  .settings-btn:hover{background:var(--accent-soft)}
+  .version-label{position:fixed;left:14px;z-index:40;pointer-events:none;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted);
+    background:rgba(248,244,236,.9);border:1px solid var(--line);border-radius:999px;padding:2px 11px}
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(46,44,42,.45);
+    display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+  .overlay[hidden]{display:none}
+  .settings-panel{background:var(--bg);border:1px solid var(--line);border-radius:40px;
+    width:100%;max-width:760px;margin:auto;padding:clamp(24px,5vw,40px);
+    padding-bottom:calc(clamp(24px,5vw,40px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:var(--shadow)}
+  .settings-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .settings-head h2{font-family:var(--serif-display);font-weight:500;font-size:2.1rem;margin:0}
+  .settings-intro{color:var(--muted);font-style:italic;margin:4px 0 6px}
+  #settings-msg{margin:10px 0 0;padding:10px 18px;border-radius:22px;font-style:italic}
+  #settings-msg:empty{display:none}
+  #settings-msg.ok{background:var(--good-soft);color:var(--good)}
+  #settings-msg.error{background:#F6E8E2;color:#8A3B2E}
+  .s-btn{min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:0;
+    background:var(--accent);color:#fff;font-weight:600;font-size:1.02rem;transition:background .2s ease}
+  .s-btn:hover{background:var(--accent-hover)}
+  .s-btn-outline{background:var(--surface);color:var(--ink);border:1px solid #CFC4AE}
+  .s-btn-outline:hover{background:var(--accent-soft)}
+  .s-btn-danger{background:#F6E8E2;color:#8A3B2E}
+  .s-btn-danger:hover{background:#F0DCD2}
+  .s-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .s-input,.s-textarea{font:inherit;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);min-height:48px;padding:10px 18px;min-width:0}
+  .s-input{border-radius:999px;flex:1 1 170px}
+  .s-textarea{border-radius:22px;width:100%;resize:vertical;line-height:1.5}
+  .s-input:focus-visible,.s-textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+  .s-label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  .s-add-cat{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    padding:6px 20px 14px;margin:18px 0 6px}
+  details.s-cat{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    margin:14px 0;padding:4px 20px 18px}
+  details.s-cat>summary,details.s-prod>summary{cursor:pointer;list-style:none;
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 6px}
+  details.s-cat>summary::-webkit-details-marker,details.s-prod>summary::-webkit-details-marker{display:none}
+  details.s-cat>summary{font-family:var(--serif-display);font-weight:500;font-size:1.55rem}
+  details.s-prod{background:var(--surface-2);border:1px solid var(--line);border-radius:22px;
+    margin:12px 0;padding:2px 16px 16px}
+  details.s-prod>summary{font-weight:600;font-size:1.12rem}
+  .s-count{color:var(--muted);font-style:italic;font-weight:400;font-size:.95rem;white-space:nowrap}
+  .s-var-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .s-var-row .s-var-label{flex:1 1 150px}
+  .s-price-wrap{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-weight:600}
+  .s-price-wrap .s-input{flex:none;width:96px;padding:10px 14px}
+  .s-var-row .s-btn{min-height:44px;padding:0 18px}
+  .s-backup{border-top:1px solid var(--line);margin-top:26px;padding-top:8px}
+  .s-backup h3{font-family:var(--serif-display);font-weight:500;font-size:1.6rem;margin:14px 0 2px}
+  .s-backup p{color:var(--muted);font-style:italic;margin:0 0 6px}
+  .s-file-label{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;
+    cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid #CFC4AE;font-weight:600;font-size:1.02rem}
+  .s-file-label:hover{background:var(--accent-soft)}
+  .confirm-overlay{z-index:60;align-items:center}
+  .confirm-panel{background:var(--surface);border:1px solid var(--line);border-radius:34px;
+    width:100%;max-width:430px;margin:auto;padding:32px 28px;text-align:center;box-shadow:var(--shadow)}
+  .confirm-panel p{margin:0 0 22px;font-size:1.12rem}
+  .confirm-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .confirm-actions .s-btn{flex:1 1 140px}
+
+  @media(max-width:560px){
+    .wrap{padding:32px 14px 42px}
+    .settings-btn{top:12px;right:12px;padding:0 16px}
+    .settings-panel{border-radius:30px;padding:24px 18px}
+    .card{border-radius:40px;padding:28px 22px}
+    .price-panel{border-radius:34px;padding:28px 20px}
+    .pic{width:134px;min-height:168px}
+    .add-btn{flex:1 1 100%;max-width:none}
+    details.card summary{padding:26px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <button type="button" class="settings-btn" id="settings-btn" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Settings</button>
+  <header>
+    <div class="wordmark">Fenita</div>
+    <div class="wordmark-sub">Photography Studio</div>
+    <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule"></span></div>
+    <h1>Portrait print prices</h1>
+    <p class="sub">Search by size or product, or pick a category, product and size.<br />Sizes in inches · prices in £ · <strong>minimum order £50</strong></p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Prices and order history">
+    <button type="button" class="tab-btn" id="tab-prices" role="tab" aria-selected="true" aria-controls="view-prices">Prices</button>
+    <button type="button" class="tab-btn" id="tab-history" role="tab" aria-selected="false" aria-controls="view-history">History</button>
+  </div>
+
+  <div id="view-prices" role="tabpanel" aria-labelledby="tab-prices">
+  <section class="card search-card" aria-labelledby="search-h">
+    <h2 id="search-h">Search all prices</h2>
+    <p class="hint">Type a size or product to see every matching option, from every category.</p>
+    <label class="search-label" for="search-input">Search</label>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <input class="search-input" id="search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="e.g. 12x8, canvas, matte">
+      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <p class="search-count" id="search-count" aria-live="polite"></p>
+    <p class="search-added" id="search-added" aria-live="polite"></p>
+    <div id="search-results" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="lookup-h">
+    <h2 id="lookup-h">Price lookup</h2>
+    <p class="hint">Choose from the three drop-downs.</p>
+
+    <div class="pickers">
+      <div class="field">
+        <label for="sel-category"><span class="step">1</span> Category</label>
+        <div class="select-wrap">
+          <select id="sel-category"></select>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sel-product"><span class="step">2</span> Product</label>
+        <div class="select-wrap">
+          <select id="sel-product" disabled></select>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sel-variant"><span class="step">3</span> Size / variant</label>
+        <div class="select-wrap">
+          <select id="sel-variant" disabled></select>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-panel" aria-live="polite">
+      <p class="empty" id="price-empty">Your price will appear here once you have chosen a category, product and size.</p>
+      <div id="price-detail" hidden>
+        <div class="price-layout">
+          <div class="pic" id="pic" aria-hidden="true"></div>
+          <div class="price-main">
+            <div class="price-top">
+              <div>
+                <p class="price-name" id="price-name"></p>
+                <p class="price-variant" id="price-variant"></p>
+              </div>
+              <div class="price-big" id="price-big"></div>
+            </div>
+            <p class="price-note" id="price-note"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-row">
+      <span class="qty-label" id="qty-label">Quantity</span>
+      <div class="qty" role="group" aria-labelledby="qty-label">
+        <button type="button" id="qty-minus" aria-label="Decrease quantity" disabled>−</button>
+        <output id="qty-out" aria-live="polite">1</output>
+        <button type="button" id="qty-plus" aria-label="Increase quantity" disabled>+</button>
+      </div>
+      <button type="button" class="add-btn" id="add-btn" disabled>Add to list</button>
+      <p class="line-preview" id="line-preview" hidden></p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="list-h">
+    <div class="list-head">
+      <h2 id="list-h">Your list</h2>
+      <button type="button" class="clear-btn" id="clear-btn" hidden>Clear all</button>
+    </div>
+    <p class="save-msg" id="save-msg" aria-live="polite"></p>
+    <div class="editing-banner" id="editing-banner" hidden>
+      <span id="editing-text"></span>
+      <button type="button" class="cancel-edit-btn" id="cancel-edit-btn">Cancel edit</button>
+    </div>
+    <p class="empty-list" id="empty-list">Nothing added yet. Look up a price above, set the quantity, then tap “Add to list”.</p>
+    <ul class="items" id="items"></ul>
+    <div class="totals" id="totals" hidden>
+      <div class="grand"><span class="label">Total</span><span class="amount" id="grand-amount">£0</span></div>
+      <p class="min-note" id="min-note" aria-live="polite"></p>
+      <label class="client-label" for="client-name">Client name / reference <span style="text-transform:none;letter-spacing:0;font-style:italic;font-weight:400">(optional)</span></label>
+      <input class="client-input" id="client-name" type="text" placeholder="e.g. Smith family" autocomplete="off">
+      <div class="list-actions">
+        <button type="button" class="save-btn" id="save-btn">Save order</button>
+        <button type="button" class="copy-btn" id="copy-btn">Copy list as text</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="card">
+    <summary>Browse the full price list
+      <span class="chev2" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </summary>
+    <div class="browse" id="browse"></div>
+  </details>
+  </div>
+
+  <div id="view-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <section class="card" aria-labelledby="history-h">
+      <h2 id="history-h">Order history</h2>
+      <p class="hint">Saved orders, newest first. Tap an order to see its items.</p>
+      <p class="empty-list" id="history-empty">No saved orders yet. Build a list on the Prices tab and tap “Save order”.</p>
+      <div id="history-list"></div>
+    </section>
+  </div>
+
+  <footer>© 2026 Fenita Photography Studio</footer>
+</main>
+
+<div class="version-label" aria-label="App version 1.2">v1.2</div>
+
+<div class="overlay" id="settings-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-h">
+  <div class="settings-panel">
+    <div class="settings-head">
+      <h2 id="settings-h">Settings</h2>
+      <button type="button" class="s-btn s-btn-outline" id="settings-close">Close</button>
+    </div>
+    <p class="settings-intro">Edit categories, products, packages and sizes. Changes save on this phone/computer only — use Export backup below to carry them to another device.</p>
+    <p id="settings-msg" aria-live="polite"></p>
+    <div id="settings-body"></div>
+    <div class="s-backup">
+      <h3>Backup &amp; reset</h3>
+      <p>Export saves your current price list as a file. Import restores one — including into the future offline version.</p>
+      <div class="s-row">
+        <button type="button" class="s-btn" id="export-btn">Export backup</button>
+        <label class="s-file-label" for="import-file">Import backup</label>
+        <input type="file" id="import-file" accept=".json,application/json" class="sr-only">
+      </div>
+      <div class="s-row">
+        <button type="button" class="s-btn s-btn-danger" id="reset-btn">Reset to original price list</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay confirm-overlay" id="confirm-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+  <div class="confirm-panel">
+    <p id="confirm-text"></p>
+    <div class="confirm-actions">
+      <button type="button" class="s-btn s-btn-outline" id="confirm-no">Cancel</button>
+      <button type="button" class="s-btn s-btn-danger" id="confirm-yes">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* Fenita Photography Studio — DEFAULT Portrait price list (seed data).
+   Prices in £, sizes in inches, minimum order £50. App version 1.2 (search across all categories).
+   Settings edits are saved to localStorage on this device only
+   (key fenita-print-prices-v1) and can be exported/imported as JSON.
+   Pictures: when supplier photos arrive, save each file under assets/ and
+   add  image: "assets/<file>.jpg"  to that product below (or to a whole
+   category as a fallback). Products without an image show a placeholder. */
+var MIN_ORDER = 50;
+
+function v(label, price){ return { label: label, price: price }; }
+
+var SEED_DATA = [
+  { category: "Packages", products: [
+    { name: "~ Little Moments ~", note: "Contents: 3× Prints Colour 12×8 Matte. Limit one per checkout.",
+      variants: [ v("Package", 70) ] },
+    { name: "~ Special Memories ~", note: "Contents: 1× Large Format Print Colour 12×18 Matte; 2× Prints Colour 12×8 Matte; 2× Prints Colour 6×8 Matte. Limit one per checkout.",
+      variants: [ v("Package", 110) ] },
+    { name: "~ Never Forget ~", note: "Contents: 1× Canvas Print Colour 16×24; 3× Prints Colour 12×8 Matte; 2× Prints Colour 6×8 Matte. Limit one per checkout.",
+      variants: [ v("Package", 170) ] },
+    { name: "5 Digital Images", note: "5× Single Photo Download (High Resolution). Limit one per checkout.",
+      variants: [ v("5 photos", 125) ] },
+    { name: "10 Digital Images", note: "10× Single Photo Download (High Resolution). Limit one per checkout.",
+      variants: [ v("10 photos", 190) ] },
+    { name: "15 Digital Images", note: "15× Single Photo Download (High Resolution). Limit one per checkout.",
+      variants: [ v("15 photos", 275) ] }
+  ]},
+  { category: "Prints", products: [
+    { name: "Prints", note: "Glossy or Matte, Colour or Black and White — same price for every combination.",
+      variants: [ v("4×6 in",14), v("5×7 in",14), v("6×8 in",14), v("10×8 in",20), v("12×8 in",20) ] },
+    { name: "Square Prints", note: "",
+      variants: [ v("5×5 in, Glossy",3), v("5×5 in, Matte",4), v("8×8 in, Glossy",6), v("8×8 in, Matte",7),
+                  v("10×10 in, Glossy",8), v("10×10 in, Matte",9), v("12×12 in, Glossy",10), v("12×12 in, Matte",11),
+                  v("16×16 in, Glossy",25), v("16×16 in, Matte",30) ] },
+    { name: "Fine Art Prints", note: "Smooth Matte only.",
+      variants: [ v("4×6 in",4), v("5×7 in",6), v("8×10 in",9), v("8×12 in",14), v("11×14 in",16),
+                  v("12×18 in",35), v("16×20 in",55), v("16×24 in",80), v("20×30 in",96) ] },
+    { name: "Large Format Prints", note: "Glossy or Matte, Colour or Black and White — same price for every combination.",
+      variants: [ v("12×18 in",70) ] }
+  ]},
+  { category: "Digital", products: [
+    { name: "Single Photo Download (High Resolution)", note: "High Resolution Original (full res).",
+      variants: [ v("1 photo", 25) ] }
+  ]},
+  { category: "Wall Art", products: [
+    { name: "Framed Prints — Prism Range", note: "Frames: Black, Dark Chocolate, White, French Grey, Antique — same price for every frame.",
+      variants: [ v("8×10 in",150), v("10×8 in",150), v("12×8 in",155), v("12×10 in",165), v("16×12 in",210),
+                  v("12×18 in",250), v("16×20 in",285), v("16×24 in",300), v("24×20 in",330), v("30×20 in",370) ] },
+    { name: "Canvas Prints", note: "Colour or Black and White — same price.",
+      variants: [ v("8×10 in",75), v("18×12 in",99), v("16×24 in",150), v("24×36 in",220) ] },
+    { name: "Mounted Prints", note: "Edge Black or White, Glossy or Matte — price by size.",
+      variants: [ v("8×10 in",35), v("11×14 in",50), v("12×12 in",50), v("16×16 in",80), v("16×20 in",85),
+                  v("16×24 in",115), v("20×30 in",150), v("24×36 in",240), v("30×40 in",280) ] },
+    { name: "Metal Prints", note: "Finish: High Gloss or Matte — price by size.",
+      variants: [ v("8×8 in",40), v("8×10 in",45), v("8×12 in",50), v("11×14 in",65), v("12×12 in",55),
+                  v("16×16 in",90), v("16×20 in",100), v("16×24 in",150), v("20×30 in",190), v("24×36 in",280), v("30×40 in",350) ] },
+    { name: "Round Acrylic", note: "Colour or Black and White — same price.",
+      variants: [ v("8×8 in",100), v("10×10 in",150), v("12×12 in",240), v("16×16 in",300) ] },
+    { name: "Edge Print", note: "",
+      variants: [ v("10×8 in",155), v("12×8 in",155), v("12×10 in",155), v("16×12 in",270), v("20×16 in",290), v("24×20 in",340) ] },
+    { name: "Bevel Edge Prints", note: "",
+      variants: [ v("12×10 in",155), v("16×12 in",230), v("20×16 in",275), v("30×20 in",350), v("36×24 in",400) ] },
+    { name: "Float Frame", note: "",
+      variants: [ v("10×8 in",160), v("12×8 in",165), v("12×10 in",175), v("18×12 in",250), v("24×16 in",320), v("30×20 in",340) ] },
+    { name: "Box Frame", note: "",
+      variants: [ v("10×8 in",155), v("12×10 in",165), v("20×16 in",270), v("24×20 in",350), v("30×20 in",370) ] },
+    { name: "Alumini", note: "",
+      variants: [ v("10×8 in",155), v("12×10 in",165), v("16×12 in",190), v("24×20 in",340), v("30×20 in",370) ] }
+  ]}
+];
+
+/* The live price list. On first use it is seeded from SEED_DATA above, then
+   every Settings change is saved to localStorage on this device only.
+   Corrupted or invalid saved data falls back to the seed. */
+var STORAGE_KEY = "fenita-print-prices-v1";
+var APP_VERSION = "1.2";
+
+function cloneData(d){ return JSON.parse(JSON.stringify(d)); }
+
+function validateData(d){
+  if (!Array.isArray(d)) return false;
+  return d.every(function(c){
+    return c && typeof c.category === "string" && c.category.trim() !== "" &&
+      Array.isArray(c.products) && c.products.every(function(p){
+        return p && typeof p.name === "string" && p.name.trim() !== "" &&
+          (p.note === undefined || typeof p.note === "string") &&
+          (p.image === undefined || typeof p.image === "string") &&
+          Array.isArray(p.variants) && p.variants.every(function(x){
+            return x && typeof x.label === "string" && x.label.trim() !== "" &&
+              typeof x.price === "number" && isFinite(x.price) && x.price >= 0;
+          });
+      });
+  });
+}
+
+function normalizeData(d){
+  var copy = cloneData(d);
+  copy.forEach(function(c){
+    c.category = c.category.trim();
+    c.products.forEach(function(p){
+      p.name = p.name.trim();
+      p.note = p.note || "";
+      p.variants.forEach(function(x){
+        x.label = x.label.trim();
+        x.price = Math.round(x.price * 100) / 100;
+      });
+    });
+  });
+  return copy;
+}
+
+function loadData(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (validateData(parsed)) return normalizeData(parsed);
+    }
+  } catch (e) { /* storage unavailable or corrupted: use the seed */ }
+  return cloneData(SEED_DATA);
+}
+
+var DATA = loadData();
+
+function saveData(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA)); return true; }
+  catch (e) { return false; }
+}
+
+function money(n){
+  var opts = Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  return "£" + n.toLocaleString("en-GB", opts);
+}
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+var selCat = el("sel-category"), selProd = el("sel-product"), selVar = el("sel-variant");
+var qty = 1;
+var list = []; /* {key, category, name, variant, price, qty} */
+var editingId = null; /* id of the saved order being edited, or null */
+
+function fillSelect(sel, placeholder, options){
+  sel.innerHTML = "";
+  var ph = document.createElement("option");
+  ph.value = ""; ph.textContent = placeholder;
+  sel.appendChild(ph);
+  options.forEach(function(o, i){
+    var opt = document.createElement("option");
+    opt.value = String(i); opt.textContent = o;
+    sel.appendChild(opt);
+  });
+  sel.value = "";
+}
+
+function currentCat(){ return selCat.value === "" ? null : DATA[+selCat.value]; }
+function currentProd(){
+  var c = currentCat();
+  return (!c || selProd.value === "") ? null : c.products[+selProd.value];
+}
+function currentVar(){
+  var p = currentProd();
+  return (!p || selVar.value === "") ? null : p.variants[+selVar.value];
+}
+
+function populateProducts(){
+  var c = currentCat();
+  if (c){
+    fillSelect(selProd, "Choose a product…", c.products.map(function(p){
+      if (!p.variants.length) return p.name;
+      var prices = p.variants.map(function(x){ return x.price; });
+      var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+      return p.name + (min === max ? " — " + money(min) : " — from " + money(min));
+    }));
+    selProd.disabled = false;
+  } else {
+    fillSelect(selProd, "Choose a category first", []);
+    selProd.disabled = true;
+  }
+}
+
+function populateVariants(autoSingle){
+  var p = currentProd();
+  if (p){
+    fillSelect(selVar, "Choose a size / variant…", p.variants.map(function(x){
+      return x.label + " — " + money(x.price);
+    }));
+    selVar.disabled = false;
+    if (autoSingle && p.variants.length === 1) selVar.value = "0"; /* only one option: pick it */
+  } else {
+    fillSelect(selVar, "Choose a product first", []);
+    selVar.disabled = true;
+  }
+}
+
+/* Rebuild the three drop-downs from DATA, optionally keeping the selection. */
+function refreshLookup(keepSelection){
+  var ci = keepSelection ? selCat.value : "";
+  var pi = keepSelection ? selProd.value : "";
+  var vi = keepSelection ? selVar.value : "";
+  fillSelect(selCat, "Choose a category…", DATA.map(function(c){ return c.category; }));
+  if (ci !== "" && +ci < DATA.length) selCat.value = ci;
+  populateProducts();
+  var c = currentCat();
+  if (c && pi !== "" && +pi < c.products.length) selProd.value = pi;
+  populateVariants(false);
+  var p = currentProd();
+  if (p && vi !== "" && +vi < p.variants.length) selVar.value = vi;
+  updatePrice();
+}
+
+selCat.addEventListener("change", function(){
+  populateProducts();
+  fillSelect(selVar, "Choose a product first", []);
+  selVar.disabled = true;
+  updatePrice();
+});
+
+selProd.addEventListener("change", function(){
+  populateVariants(true);
+  updatePrice();
+});
+
+selVar.addEventListener("change", updatePrice);
+
+function updatePrice(){
+  var c = currentCat(), p = currentProd(), variant = currentVar();
+  var ready = !!(c && p && variant);
+  el("price-empty").hidden = !!p;
+  el("price-detail").hidden = !p;
+  el("add-btn").disabled = !ready;
+  el("qty-minus").disabled = !ready || qty <= 1;
+  el("qty-plus").disabled = !ready || qty >= 99;
+  el("qty-out").textContent = qty;
+  var preview = el("line-preview");
+  if (p){
+    var pic = el("pic");
+    var imgSrc = p.image || c.image || "";
+    if (imgSrc){
+      pic.innerHTML = '<img src="' + esc(imgSrc) + '" alt="">';
+    } else {
+      var words = p.name.replace(/[~—()]/g, " ").split(/\s+/).filter(Boolean);
+      var initials = words.slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
+      pic.innerHTML =
+        '<div class="pic-placeholder">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>' +
+        '<circle cx="9" cy="10" r="1.8" fill="currentColor"/>' +
+        '<path d="M4 17l5-4 4 3 3-2 4 3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+        '<span class="initials">' + esc(initials) + '</span>' +
+        '<span class="pic-caption">Picture to follow</span></div>';
+    }
+    el("price-name").textContent = p.name;
+    el("price-variant").textContent = variant
+      ? c.category + " · " + variant.label
+      : c.category + " · choose a size / variant";
+    el("price-big").textContent = variant ? money(variant.price) : "—";
+    el("price-note").textContent = p.note || "";
+    preview.hidden = !ready || qty <= 1;
+    if (ready && qty > 1){
+      preview.innerHTML = qty + " × " + money(variant.price) + " = <strong>" +
+        money(variant.price * qty) + "</strong>";
+    }
+  } else {
+    preview.hidden = true;
+  }
+}
+
+el("qty-minus").addEventListener("click", function(){ if (qty > 1){ qty--; updatePrice(); } });
+el("qty-plus").addEventListener("click", function(){ if (qty < 99){ qty++; updatePrice(); } });
+
+/* Add an item to the current order list, merging with an identical line
+   already there. Used by the drop-down lookup and by search results, so
+   both behave the same — including while editing a saved order. */
+function addToList(category, name, variantLabel, price, amount){
+  var key = category + "|" + name + "|" + variantLabel;
+  var existing = null;
+  list.forEach(function(item){ if (item.key === key) existing = item; });
+  if (existing) existing.qty = Math.min(99, existing.qty + amount);
+  else list.push({ key: key, category: category, name: name,
+                   variant: variantLabel, price: price, qty: amount });
+}
+
+el("add-btn").addEventListener("click", function(){
+  var c = currentCat(), p = currentProd(), variant = currentVar();
+  if (!c || !p || !variant) return;
+  addToList(c.category, p.name, variant.label, variant.price, qty);
+  qty = 1;
+  updatePrice();
+  renderList();
+  el("list-h").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+/* ---------- Search across all categories ----------
+   Reads the live DATA, so anything added or edited in Settings is
+   searchable straight away. Matching is forgiving about the size
+   separator: 12x8, 12 x 8, 12\u00d78, 12X8 and 12*8 all find 12\u00d78, and a
+   partial size like 12x finds every 12\u00d7\u2026 size. Orientation stays as
+   listed (8x12 does not match 12\u00d78). Product and category names match
+   too, so canvas, matte, digital, framed and package all work. */
+function normalizeSearchText(text){
+  return String(text).toLowerCase()
+    .replace(/[\u00d7\u2715*]/g, "x")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/(\d)\s*x\s*(\d)/g, "$1x$2")
+    .replace(/(\d)\s*x(?=\s|$)/g, "$1x")
+    .replace(/(^|\s)x\s*(\d)/g, "$1x$2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function renderSearch(){
+  var input = el("search-input");
+  var query = input.value.trim();
+  el("search-clear").hidden = query === "";
+  var resultsBox = el("search-results");
+  var count = el("search-count");
+  if (query === ""){
+    count.textContent = "";
+    resultsBox.innerHTML = "";
+    resultsBox.hidden = true;
+    return;
+  }
+  var tokens = normalizeSearchText(query).split(" ").filter(Boolean);
+  var results = [];
+  DATA.forEach(function(c){
+    c.products.forEach(function(p){
+      p.variants.forEach(function(x){
+        var haystack = normalizeSearchText(c.category + " " + p.name + " " + x.label);
+        var compact = haystack.replace(/ /g, "");
+        var matches = tokens.length > 0 && tokens.every(function(t){
+          /* Size tokens respect digit boundaries, so 8x12 does not match
+             18×12 — while a partial 12x still finds every 12×… size. */
+          var pattern = null;
+          if (/^\d+x\d+$/.test(t)) pattern = new RegExp("(^|[^0-9])" + t + "(?![0-9])");
+          else if (/^\d+x$/.test(t)) pattern = new RegExp("(^|[^0-9])" + t);
+          else if (/^x\d+$/.test(t)) pattern = new RegExp(t + "(?![0-9])");
+          if (pattern) return pattern.test(haystack) || pattern.test(compact);
+          return haystack.indexOf(t) !== -1 || compact.indexOf(t) !== -1;
+        });
+        if (matches) results.push({ category: c.category, name: p.name,
+                                    variant: x.label, price: x.price });
+      });
+    });
+  });
+  count.textContent = results.length === 0
+    ? ""
+    : results.length + (results.length === 1 ? " result" : " results") +
+      " for \u201c" + query + "\u201d";
+  resultsBox.hidden = false;
+  if (results.length === 0){
+    resultsBox.innerHTML = '<p class="search-none">No matches for \u201c' + esc(query) +
+      '\u201d. Try a size like 12x8, or a product like canvas.</p>';
+    return;
+  }
+  var html = "";
+  var lastCategory = null;
+  results.forEach(function(r, i){
+    if (r.category !== lastCategory){
+      if (lastCategory !== null) html += "</ul></div>";
+      html += '<div class="search-group"><h3>' + esc(r.category) +
+        '</h3><ul class="search-results">';
+      lastCategory = r.category;
+    }
+    html += '<li><div class="sr-main"><div class="sr-name">' + esc(r.name) + '</div>' +
+      '<div class="sr-meta">' + esc(r.category) + ' \u00b7 ' + esc(r.variant) + '</div></div>' +
+      '<div class="sr-side"><div class="sr-price">' + money(r.price) + '</div>' +
+      '<button type="button" class="sr-add-btn" data-result="' + i +
+      '" aria-label="Add ' + esc(r.name + " " + r.variant) + ' to list">Add</button></div></li>';
+  });
+  html += "</ul></div>";
+  resultsBox.innerHTML = html;
+  resultsBox.querySelectorAll(".sr-add-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var r = results[+btn.getAttribute("data-result")];
+      addToList(r.category, r.name, r.variant, r.price, 1);
+      renderList();
+      var total = list.reduce(function(n, item){ return n + item.price * item.qty; }, 0);
+      el("search-added").textContent = "Added " + r.name + " (" + r.variant + ") \u2014 list total " +
+        money(total) + ".";
+      btn.textContent = "Added \u2713";
+      btn.classList.add("is-added");
+      clearTimeout(btn._addedTimer);
+      btn._addedTimer = setTimeout(function(){
+        btn.textContent = "Add";
+        btn.classList.remove("is-added");
+      }, 1600);
+    });
+  });
+}
+
+el("search-input").addEventListener("input", function(){
+  el("search-added").textContent = "";
+  renderSearch();
+});
+el("search-clear").addEventListener("click", function(){
+  el("search-input").value = "";
+  el("search-added").textContent = "";
+  renderSearch();
+  el("search-input").focus();
+});
+
+function renderList(){
+  var ul = el("items");
+  ul.innerHTML = "";
+  var total = 0;
+  list.forEach(function(item, i){
+    total += item.price * item.qty;
+    var li = document.createElement("li");
+    li.innerHTML =
+      '<div class="item-main"><div class="item-name">' + esc(item.name) + '</div>' +
+      '<div class="item-meta">' + esc(item.category) + ' · ' + esc(item.variant) +
+      ' · ' + money(item.price) + ' each</div>' +
+      '<span class="item-qty">' +
+      '<button type="button" class="iq-minus" aria-label="Decrease quantity of ' + esc(item.name) + '"' + (item.qty <= 1 ? " disabled" : "") + '>\u2212</button>' +
+      '<output aria-label="Quantity">' + item.qty + '</output>' +
+      '<button type="button" class="iq-plus" aria-label="Increase quantity of ' + esc(item.name) + '"' + (item.qty >= 99 ? " disabled" : "") + '>+</button>' +
+      '</span></div>' +
+      '<div class="item-total">' + money(item.price * item.qty) + '</div>' +
+      '<button type="button" class="remove-btn" aria-label="Remove ' +
+        esc(item.name + " " + item.variant) + '">\u00d7</button>';
+    li.querySelector(".remove-btn").addEventListener("click", function(){
+      list.splice(i, 1); renderList();
+    });
+    li.querySelector(".iq-minus").addEventListener("click", function(){
+      if (item.qty > 1){ item.qty--; renderList(); }
+    });
+    li.querySelector(".iq-plus").addEventListener("click", function(){
+      if (item.qty < 99){ item.qty++; renderList(); }
+    });
+    ul.appendChild(li);
+  });
+  var has = list.length > 0;
+  el("empty-list").hidden = has;
+  el("totals").hidden = !has;
+  el("clear-btn").hidden = !has;
+  el("grand-amount").textContent = money(total);
+  el("save-btn").disabled = !has;
+  el("copy-btn").disabled = !has;
+  el("save-btn").textContent = editingId ? "Save changes" : "Save order";
+  var note = el("min-note");
+  if (has){
+    if (total < MIN_ORDER){
+      note.className = "min-note warn";
+      note.textContent = "Below the " + money(MIN_ORDER) + " minimum order — add " +
+        money(MIN_ORDER - total) + " more to reach it.";
+    } else {
+      note.className = "min-note good";
+      note.textContent = "Meets the " + money(MIN_ORDER) + " minimum order.";
+    }
+  }
+}
+
+el("clear-btn").addEventListener("click", function(){ list = []; renderList(); });
+
+el("copy-btn").addEventListener("click", function(){
+  var btn = el("copy-btn");
+  var total = 0;
+  var lines = ["Fenita Photography Studio — portrait prices"];
+  list.forEach(function(item){
+    total += item.price * item.qty;
+    lines.push(item.name + " (" + item.variant + ") × " + item.qty +
+      " — " + money(item.price * item.qty));
+  });
+  lines.push("Total: " + money(total) +
+    (total < MIN_ORDER ? " (below the " + money(MIN_ORDER) + " minimum order)" : ""));
+  var text = lines.join("\n");
+  function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy list as text"; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { btn.textContent = "Copy not available here"; }
+    document.body.removeChild(ta);
+  }
+});
+
+/* ---------- Saved orders & history ----------
+   Orders live under their own localStorage key so the price list
+   (fenita-print-prices-v1) is never touched by saving an order. */
+var ORDERS_KEY = "fenita-print-orders-v1";
+
+function loadOrders(){
+  try {
+    var raw = localStorage.getItem(ORDERS_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.filter(function(o){
+        return o && o.id && o.savedAt && Array.isArray(o.items);
+      });
+    }
+  } catch (e) { /* storage unavailable or corrupted: start empty */ }
+  return [];
+}
+var orders = loadOrders();
+
+function saveOrders(){
+  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); return true; }
+  catch (e) { return false; }
+}
+
+function fmtDate(iso, withYear){
+  var d = new Date(iso);
+  if (isNaN(d)) return "";
+  var opts = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false };
+  if (withYear) opts.year = "numeric";
+  return d.toLocaleString("en-GB", opts).replace(",", ",");
+}
+
+function orderItemCount(o){
+  return o.items.reduce(function(n, i){ return n + i.qty; }, 0);
+}
+
+var saveMsgTimer = null;
+function showSaveMsg(text){
+  var msg = el("save-msg");
+  msg.textContent = text;
+  clearTimeout(saveMsgTimer);
+  saveMsgTimer = setTimeout(function(){ msg.textContent = ""; }, 4000);
+}
+
+function setEditing(order){
+  editingId = order ? order.id : null;
+  var banner = el("editing-banner");
+  banner.hidden = !order;
+  if (order) el("editing-text").textContent = "Editing order from " + fmtDate(order.savedAt, false);
+}
+
+el("save-btn").addEventListener("click", function(){
+  if (!list.length) return;
+  var items = list.map(function(item){
+    return { category: item.category, name: item.name, variant: item.variant,
+             price: item.price, qty: item.qty, lineTotal: item.price * item.qty };
+  });
+  var total = items.reduce(function(n, i){ return n + i.lineTotal; }, 0);
+  var client = el("client-name").value.trim();
+  var wasEditing = !!editingId;
+  var ordersBefore = JSON.stringify(orders);
+  var existing = null;
+  orders.forEach(function(o){ if (o.id === editingId) existing = o; });
+  if (existing){
+    existing.client = client;
+    existing.items = items;
+    existing.total = total;
+    existing.editedAt = new Date().toISOString();
+  } else {
+    orders.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+                  savedAt: new Date().toISOString(), client: client,
+                  items: items, total: total, status: "new" });
+  }
+  if (!saveOrders()){
+    orders = JSON.parse(ordersBefore); /* roll back: nothing was persisted */
+    renderHistory();
+    showSaveMsg("Could not save on this device — storage may be full or blocked. Your list is still here; try again.");
+    return;
+  }
+  list = [];
+  el("client-name").value = "";
+  setEditing(null);
+  renderList();
+  renderHistory();
+  showSaveMsg(wasEditing ? "Order updated in History." : "Order saved to History.");
+});
+
+el("cancel-edit-btn").addEventListener("click", function(){
+  list = [];
+  el("client-name").value = "";
+  setEditing(null);
+  renderList();
+  showSaveMsg("Edit cancelled — the saved order is unchanged.");
+});
+
+function editOrder(order){
+  function load(){
+    list = order.items.map(function(i){
+      return { key: i.category + "|" + i.name + "|" + i.variant,
+               category: i.category, name: i.name, variant: i.variant,
+               price: i.price, qty: i.qty };
+    });
+    el("client-name").value = order.client || "";
+    setEditing(order);
+    renderList();
+    switchTab("prices");
+    el("list-h").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (list.length && editingId !== order.id){
+    showConfirm("Load this order for editing? Your current unsaved list will be replaced.",
+      "Yes, load it", load);
+  } else load();
+}
+
+function renderHistory(){
+  el("tab-history").textContent = orders.length ? "History (" + orders.length + ")" : "History";
+  el("history-empty").hidden = orders.length > 0;
+  var sorted = orders.slice().sort(function(a, b){
+    return new Date(b.savedAt) - new Date(a.savedAt);
+  });
+  var wrap = el("history-list");
+  wrap.innerHTML = "";
+  sorted.forEach(function(order){
+    var status = order.status === "done" ? "done" : "new";
+    var count = orderItemCount(order);
+    var d = document.createElement("details");
+    d.className = "order";
+    var itemsHtml = order.items.map(function(i){
+      return '<li><div class="oi-main"><div class="oi-name">' + esc(i.name) + '</div>' +
+        '<div class="oi-meta">' + esc(i.category) + ' · ' + esc(i.variant) +
+        ' · ' + money(i.price) + ' × ' + i.qty + '</div></div>' +
+        '<div class="oi-total">' + money(i.price * i.qty) + '</div></li>';
+    }).join("");
+    d.innerHTML =
+      '<summary><div class="order-head">' +
+      '<span class="order-client">' + esc(order.client || "No name") +
+      '<span class="status-pill status-' + status + '">' + (status === "done" ? "Done" : "New") + '</span></span>' +
+      '<span class="order-total">' + money(order.total) + '</span></div>' +
+      '<div class="order-meta">' + esc(fmtDate(order.savedAt, true)) + ' · ' +
+      count + (count === 1 ? " item" : " items") + '</div></summary>' +
+      '<ul class="order-items">' + itemsHtml + '</ul>' +
+      (order.editedAt ? '<p class="order-edited">Edited ' + esc(fmtDate(order.editedAt, true)) + '</p>' : '') +
+      '<div class="order-actions">' +
+      '<button type="button" class="s-btn act-edit">Edit</button>' +
+      '<button type="button" class="s-btn s-btn-outline act-status">' +
+        (status === "done" ? "Mark as new" : "Mark as done") + '</button>' +
+      '<button type="button" class="s-btn s-btn-danger act-delete">Delete</button>' +
+      '</div>';
+    d.querySelector(".act-edit").addEventListener("click", function(){ editOrder(order); });
+    d.querySelector(".act-status").addEventListener("click", function(){
+      order.status = status === "done" ? "new" : "done";
+      saveOrders();
+      renderHistory();
+    });
+    d.querySelector(".act-delete").addEventListener("click", function(){
+      showConfirm("Delete this order" + (order.client ? " for “" + order.client + "”" : "") +
+        " (" + money(order.total) + ", " + fmtDate(order.savedAt, true) + ")? This cannot be undone.",
+        "Yes, delete", function(){
+          orders = orders.filter(function(o){ return o.id !== order.id; });
+          if (editingId === order.id){
+            list = []; el("client-name").value = ""; setEditing(null); renderList();
+          }
+          saveOrders();
+          renderHistory();
+        });
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ---------- Tabs ---------- */
+function switchTab(which){
+  var prices = which === "prices";
+  el("view-prices").hidden = !prices;
+  el("view-history").hidden = prices;
+  el("tab-prices").setAttribute("aria-selected", prices ? "true" : "false");
+  el("tab-history").setAttribute("aria-selected", prices ? "false" : "true");
+}
+el("tab-prices").addEventListener("click", function(){ switchTab("prices"); });
+el("tab-history").addEventListener("click", function(){ switchTab("history"); });
+
+/* Full price list, generated from the same data so it can never drift. */
+function renderBrowse(){
+  var html = "";
+  DATA.forEach(function(c){
+    html += "<h3>" + esc(c.category) + "</h3>";
+    c.products.forEach(function(p){
+      html += "<h4>" + esc(p.name) + "</h4>";
+      if (p.note) html += '<p class="note">' + esc(p.note) + "</p>";
+      html += "<table>";
+      p.variants.forEach(function(x){
+        html += "<tr><td>" + esc(x.label) + "</td><td>" + money(x.price) + "</td></tr>";
+      });
+      html += "</table>";
+    });
+  });
+  el("browse").innerHTML = html;
+}
+
+/* ---------- Settings ---------- */
+var settingsOverlay = el("settings-overlay");
+var confirmOverlay = el("confirm-overlay");
+var confirmCallback = null;
+
+function setSettingsMsg(text, isError){
+  var msg = el("settings-msg");
+  msg.textContent = text || "";
+  msg.className = text ? (isError ? "error" : "ok") : "";
+}
+
+function showConfirm(message, yesLabel, onYes){
+  el("confirm-text").textContent = message;
+  el("confirm-yes").textContent = yesLabel || "Yes, delete";
+  confirmCallback = onYes;
+  confirmOverlay.hidden = false;
+  el("confirm-no").focus();
+}
+function hideConfirm(){ confirmOverlay.hidden = true; confirmCallback = null; }
+el("confirm-no").addEventListener("click", hideConfirm);
+el("confirm-yes").addEventListener("click", function(){
+  var cb = confirmCallback;
+  hideConfirm();
+  if (cb) cb();
+});
+confirmOverlay.addEventListener("click", function(e){ if (e.target === confirmOverlay) hideConfirm(); });
+
+function parsePrice(text){
+  var n = parseFloat(String(text).replace(/[£\s]/g, "").replace(",", "."));
+  if (!isFinite(n) || n < 0) return null;
+  return Math.round(n * 100) / 100;
+}
+
+function afterDataChange(message, keepSelection, openKey){
+  var saved = saveData();
+  refreshLookup(keepSelection !== false);
+  renderBrowse();
+  renderSearch();
+  renderSettings();
+  if (openKey){
+    var d = document.querySelector('#settings-body details[data-open-key="' + openKey + '"]');
+    if (d) d.open = true;
+  }
+  setSettingsMsg(saved ? (message || "Saved on this device.")
+                       : "Could not save on this device — storage may be full or blocked.",
+                 !saved);
+}
+
+function renderSettings(){
+  var openKeys = {};
+  document.querySelectorAll("#settings-body details[data-open-key]").forEach(function(d){
+    if (d.open) openKeys[d.getAttribute("data-open-key")] = true;
+  });
+
+  var html = '<div class="s-add-cat"><span class="s-label">New category</span>' +
+    '<div class="s-row"><input class="s-input" id="new-cat-name" type="text" placeholder="e.g. Gifts" aria-label="New category name">' +
+    '<button type="button" class="s-btn" data-action="add-cat">Add category</button></div></div>';
+
+  DATA.forEach(function(c, ci){
+    html += '<details class="s-cat" data-open-key="cat-' + ci + '">' +
+      '<summary><span>' + esc(c.category) + '</span><span class="s-count">' +
+        c.products.length + (c.products.length === 1 ? " product" : " products") + '</span></summary>' +
+      '<div data-ci="' + ci + '">' +
+      '<span class="s-label">Category name</span>' +
+      '<div class="s-row"><input class="s-input s-cat-name" type="text" value="' + esc(c.category) + '" aria-label="Category name">' +
+      '<button type="button" class="s-btn" data-action="rename-cat">Save name</button>' +
+      '<button type="button" class="s-btn s-btn-danger" data-action="del-cat">Delete category</button></div>' +
+      '<span class="s-label">Add a product or package</span>' +
+      '<div class="s-row"><input class="s-input s-new-prod" type="text" placeholder="New product / package name" aria-label="New product name">' +
+      '<button type="button" class="s-btn" data-action="add-prod">Add product</button></div>';
+
+    c.products.forEach(function(p, pi){
+      html += '<details class="s-prod" data-open-key="prod-' + ci + '-' + pi + '">' +
+        '<summary><span>' + esc(p.name) + '</span><span class="s-count">' +
+          p.variants.length + (p.variants.length === 1 ? " size" : " sizes") + '</span></summary>' +
+        '<div data-ci="' + ci + '" data-pi="' + pi + '">' +
+        '<span class="s-label">Product name</span>' +
+        '<input class="s-input s-prod-name" type="text" value="' + esc(p.name) + '" aria-label="Product name" style="width:100%">' +
+        '<span class="s-label">Note / package contents</span>' +
+        '<textarea class="s-textarea s-prod-note" rows="2" aria-label="Note or package contents" ' +
+          'placeholder="e.g. Contents: 3× Prints 12×8 Matte. Limit one per checkout.">' + esc(p.note || "") + '</textarea>' +
+        '<div class="s-row"><button type="button" class="s-btn" data-action="save-prod">Save product</button>' +
+        '<button type="button" class="s-btn s-btn-danger" data-action="del-prod">Delete product</button></div>' +
+        '<span class="s-label">Sizes / variants</span>';
+
+      p.variants.forEach(function(x, vi){
+        html += '<div class="s-var-row" data-vi="' + vi + '">' +
+          '<input class="s-input s-var-label" type="text" value="' + esc(x.label) + '" aria-label="Size or variant">' +
+          '<span class="s-price-wrap">£<input class="s-input s-var-price" type="number" min="0" step="0.01" inputmode="decimal" value="' + x.price + '" aria-label="Price in pounds"></span>' +
+          '<button type="button" class="s-btn" data-action="save-var">Save</button>' +
+          '<button type="button" class="s-btn s-btn-danger" data-action="del-var" aria-label="Delete ' + esc(x.label) + '">Delete</button></div>';
+      });
+
+      html += '<span class="s-label">Add an extra size / variant</span>' +
+        '<div class="s-var-row">' +
+        '<input class="s-input s-new-var-label" type="text" placeholder="e.g. 14×10 in" aria-label="New size or variant">' +
+        '<span class="s-price-wrap">£<input class="s-input s-new-var-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="New size price in pounds"></span>' +
+        '<button type="button" class="s-btn" data-action="add-var">Add size</button></div>' +
+        '</div></details>';
+    });
+
+    html += '</div></details>';
+  });
+
+  el("settings-body").innerHTML = html;
+  document.querySelectorAll("#settings-body details[data-open-key]").forEach(function(d){
+    if (openKeys[d.getAttribute("data-open-key")]) d.open = true;
+  });
+}
+
+el("settings-body").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  var action = btn.getAttribute("data-action");
+  var catBox = btn.closest("[data-ci]");
+  var ci = catBox ? +catBox.getAttribute("data-ci") : -1;
+  var pi = catBox && catBox.getAttribute("data-pi") !== null ? +catBox.getAttribute("data-pi") : -1;
+  var cat = ci >= 0 ? DATA[ci] : null;
+  var prod = cat && pi >= 0 ? cat.products[pi] : null;
+
+  if (action === "add-cat"){
+    var name = el("new-cat-name").value.trim();
+    if (!name){ setSettingsMsg("Type a name for the new category first.", true); return; }
+    DATA.push({ category: name, products: [] });
+    afterDataChange("Category “" + name + "” added and saved on this device.", true, "cat-" + (DATA.length - 1));
+  }
+  else if (action === "rename-cat" && cat){
+    var newName = catBox.querySelector(".s-cat-name").value.trim();
+    if (!newName){ setSettingsMsg("Category name cannot be empty.", true); return; }
+    cat.category = newName;
+    afterDataChange("Category renamed to “" + newName + "” and saved on this device.");
+  }
+  else if (action === "del-cat" && cat){
+    showConfirm("Delete the category “" + cat.category + "” and its " + cat.products.length +
+      (cat.products.length === 1 ? " product" : " products") + "? This cannot be undone unless you have an exported backup.",
+      "Yes, delete", function(){
+        DATA.splice(ci, 1);
+        afterDataChange("Category deleted and saved on this device.", false);
+      });
+  }
+  else if (action === "add-prod" && cat){
+    var prodName = catBox.querySelector(".s-new-prod").value.trim();
+    if (!prodName){ setSettingsMsg("Type a name for the new product or package first.", true); return; }
+    cat.products.push({ name: prodName, note: "", variants: [] });
+    afterDataChange("“" + prodName + "” added — now add its sizes and prices below.", true,
+      "prod-" + ci + "-" + (cat.products.length - 1));
+  }
+  else if (action === "save-prod" && prod){
+    var pName = catBox.querySelector(".s-prod-name").value.trim();
+    if (!pName){ setSettingsMsg("Product name cannot be empty.", true); return; }
+    prod.name = pName;
+    prod.note = catBox.querySelector(".s-prod-note").value.trim();
+    afterDataChange("“" + pName + "” saved on this device.");
+  }
+  else if (action === "del-prod" && prod){
+    showConfirm("Delete “" + prod.name + "” and its " + prod.variants.length +
+      (prod.variants.length === 1 ? " size" : " sizes") + "? This cannot be undone unless you have an exported backup.",
+      "Yes, delete", function(){
+        cat.products.splice(pi, 1);
+        afterDataChange("Product deleted and saved on this device.", false);
+      });
+  }
+  else if (action === "add-var" && prod){
+    var label = catBox.querySelector(".s-new-var-label").value.trim();
+    var price = parsePrice(catBox.querySelector(".s-new-var-price").value);
+    if (!label){ setSettingsMsg("Type the new size or variant first, e.g. 14×10 in.", true); return; }
+    if (price === null){ setSettingsMsg("Enter a valid price in £ for the new size.", true); return; }
+    prod.variants.push({ label: label, price: price });
+    afterDataChange(label + " at " + money(price) + " added to “" + prod.name + "” and saved on this device.");
+  }
+  else if (action === "save-var" && prod){
+    var row = btn.closest("[data-vi]");
+    var vi = +row.getAttribute("data-vi");
+    var vLabel = row.querySelector(".s-var-label").value.trim();
+    var vPrice = parsePrice(row.querySelector(".s-var-price").value);
+    if (!vLabel){ setSettingsMsg("Size / variant cannot be empty.", true); return; }
+    if (vPrice === null){ setSettingsMsg("Enter a valid price in £.", true); return; }
+    prod.variants[vi] = { label: vLabel, price: vPrice };
+    afterDataChange(vLabel + " at " + money(vPrice) + " saved on this device.");
+  }
+  else if (action === "del-var" && prod){
+    var vRow = btn.closest("[data-vi]");
+    var vIdx = +vRow.getAttribute("data-vi");
+    var variant = prod.variants[vIdx];
+    showConfirm("Delete the size “" + variant.label + "” (" + money(variant.price) + ") from “" + prod.name + "”?",
+      "Yes, delete", function(){
+        prod.variants.splice(vIdx, 1);
+        afterDataChange("Size deleted and saved on this device.", false);
+      });
+  }
+});
+
+el("export-btn").addEventListener("click", function(){
+  var payload = { app: "fenita-print-prices", version: APP_VERSION,
+                  exportedAt: new Date().toISOString(), data: DATA };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "fenita-print-prices-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  setSettingsMsg("Backup exported — keep the file somewhere safe.");
+});
+
+el("import-file").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var parsed;
+    try { parsed = JSON.parse(String(reader.result)); }
+    catch (err){ setSettingsMsg("That file is not a valid backup — it could not be read as JSON.", true); return; }
+    var candidate = parsed && !Array.isArray(parsed) ? parsed.data : parsed;
+    if (!validateData(candidate)){
+      setSettingsMsg("That file is not a valid Fenita Print Prices backup, so nothing was changed.", true);
+      return;
+    }
+    showConfirm("Replace your current price list with the one from this backup file?",
+      "Yes, import", function(){
+        DATA = normalizeData(candidate);
+        afterDataChange("Backup imported and saved on this device.", false);
+      });
+  };
+  reader.onerror = function(){ setSettingsMsg("That file could not be read, so nothing was changed.", true); };
+  reader.readAsText(file);
+});
+
+el("reset-btn").addEventListener("click", function(){
+  showConfirm("Reset everything back to the original price list? Your edits on this device will be lost unless you export a backup first.",
+    "Yes, reset", function(){
+      DATA = cloneData(SEED_DATA);
+      afterDataChange("Original price list restored and saved on this device.", false);
+    });
+});
+
+function openSettings(){
+  setSettingsMsg("");
+  renderSettings();
+  settingsOverlay.hidden = false;
+  document.body.style.overflow = "hidden";
+  el("settings-close").focus();
+}
+function closeSettings(){
+  settingsOverlay.hidden = true;
+  document.body.style.overflow = "";
+  el("settings-btn").focus();
+}
+el("settings-btn").addEventListener("click", openSettings);
+el("settings-close").addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", function(e){ if (e.target === settingsOverlay) closeSettings(); });
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  if (!confirmOverlay.hidden) hideConfirm();
+  else if (!settingsOverlay.hidden) closeSettings();
+});
+
+renderBrowse();
+refreshLookup(false);
+renderList();
+renderHistory();
+renderSearch();
+</script>
+</body>
+</html>
