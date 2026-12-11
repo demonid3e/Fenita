@@ -382,6 +382,28 @@
   .s-file-label{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;
     cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid #CFC4AE;font-weight:600;font-size:1.02rem}
   .s-file-label:hover{background:var(--accent-soft)}
+  .storage-warning{margin:0 auto 22px;max-width:640px;padding:12px 22px;border-radius:26px;
+    background:var(--warn-soft);color:var(--warn);font-style:italic;text-align:center}
+  .storage-warning[hidden]{display:none}
+  .s-backup .your-data-counts{color:var(--ink);font-style:normal;font-weight:600;margin:0 0 2px}
+  .backup-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+    padding:12px 0;border-top:1px solid var(--line)}
+  .backup-main{flex:1 1 220px;min-width:0}
+  .backup-when{font-weight:600}
+  .backup-meta{color:var(--muted);font-size:.98rem}
+  details.help-topic{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    margin:12px 0;padding:2px 20px 8px}
+  details.help-topic>summary{cursor:pointer;list-style:none;font-weight:600;font-size:1.13rem;
+    padding:14px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.help-topic>summary>span{min-width:0}
+  details.help-topic>summary::-webkit-details-marker{display:none}
+  details.help-topic>summary::after{content:"›";color:var(--muted);font-size:1.4rem;line-height:1;
+    transition:transform .2s ease;flex:none}
+  details.help-topic[open]>summary::after{transform:rotate(90deg)}
+  .help-body{padding:0 0 14px}
+  .s-help .help-body p{color:var(--ink);font-style:normal;margin:0 0 12px}
+  .help-body ul{margin:0 0 12px;padding-left:24px}
+  .help-body li{margin:0 0 7px}
   .confirm-overlay{z-index:60;align-items:center}
   .confirm-panel{background:var(--surface);border:1px solid var(--line);border-radius:34px;
     width:100%;max-width:430px;margin:auto;padding:32px 28px;text-align:center;box-shadow:var(--shadow)}
@@ -416,6 +438,8 @@
     <h1>Portrait print prices</h1>
     <p class="sub">Search by size or product, or pick a category, product and size.<br />Sizes in inches · prices in £ · <strong>minimum order £50</strong></p>
   </header>
+
+  <p class="storage-warning" id="storage-warning" role="alert" hidden></p>
 
   <div class="tabs" role="tablist" aria-label="Prices and order history">
     <button type="button" class="tab-btn" id="tab-prices" role="tab" aria-selected="true" aria-controls="view-prices">Prices</button>
@@ -540,7 +564,7 @@
   <footer>© 2026 Fenita Photography Studio</footer>
 </main>
 
-<div class="version-label" aria-label="App version 1.3">v1.3</div>
+<div class="version-label" aria-label="App version 1.4">v1.4</div>
 
 <div class="update-banner" id="update-banner" hidden role="status">
   <span class="update-banner-text">A new version is available</span>
@@ -552,14 +576,19 @@
   <div class="settings-panel">
     <div class="settings-head">
       <h2 id="settings-h">Settings</h2>
-      <button type="button" class="s-btn s-btn-outline" id="settings-close">Close</button>
+      <div class="s-row" style="margin:0">
+        <button type="button" class="s-btn s-btn-outline" id="settings-help-btn">Help</button>
+        <button type="button" class="s-btn s-btn-outline" id="settings-close">Close</button>
+      </div>
     </div>
-    <p class="settings-intro">Edit categories, products, packages and sizes. Changes save on this phone/computer only — use Export backup below to carry them to another device.</p>
+    <p class="settings-intro">Edit categories, products, packages and sizes. Changes save on this phone/computer and are kept when the app updates. Use Export backup below to carry them to another device.</p>
     <p id="settings-msg" aria-live="polite"></p>
     <div id="settings-body"></div>
     <div class="s-backup">
+      <h3>Your data</h3>
+      <div id="your-data"></div>
       <h3>Backup &amp; reset</h3>
-      <p>Export saves your current price list as a file. Import restores one — including into the installed offline app.</p>
+      <p>Export saves your prices and saved orders in one backup file. Import restores a backup — new files and older prices-only files — and backs up your current data first. Reset only restores the original prices; your saved orders are kept, and a safety backup is made first.</p>
       <div class="s-row">
         <button type="button" class="s-btn" id="export-btn">Export backup</button>
         <label class="s-file-label" for="import-file">Import backup</label>
@@ -568,6 +597,109 @@
       <div class="s-row">
         <button type="button" class="s-btn s-btn-danger" id="reset-btn">Reset to original price list</button>
       </div>
+    </div>
+    <div class="s-backup s-help" id="settings-help">
+      <h3 tabindex="-1" id="settings-help-h">Help</h3>
+      <p>Tap a topic to open it.</p>
+
+      <details class="help-topic">
+        <summary><span>Finding a price</span></summary>
+        <div class="help-body">
+          <p>On the <strong>Prices</strong> tab, use the three drop-downs in <strong>Price lookup</strong>:</p>
+          <ul>
+            <li><strong>1. Category</strong> — for example Packages, Prints or Wall Art.</li>
+            <li><strong>2. Product</strong> — the product or package you want.</li>
+            <li><strong>3. Size / variant</strong> — the size or option. If a product has only one size, it is chosen for you.</li>
+          </ul>
+          <p>The price appears below, with the package contents or notes for that product. Set the <strong>Quantity</strong> with the − and + buttons, then tap <strong>Add to list</strong>. Adding the same item again just increases its quantity in the list.</p>
+          <p>You can also open <strong>Browse the full price list</strong> at the bottom of the Prices tab to see every price at once.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Searching by size or word</span></summary>
+        <div class="help-body">
+          <p>Type in the <strong>Search all prices</strong> box at the top of the Prices tab. You can type:</p>
+          <ul>
+            <li>A size — <strong>12x8</strong>, <strong>12 x 8</strong> and <strong>12×8</strong> all work. Part of a size works too: <strong>12x</strong> shows every size starting with 12×.</li>
+            <li>A word — for example <strong>canvas</strong>, <strong>matte</strong>, <strong>digital</strong> or <strong>framed</strong>.</li>
+          </ul>
+          <p>Every matching option from every category is shown with its price. Tap <strong>Add</strong> next to one to put it straight into your order list — tap again to add another. Sizes are matched exactly as listed, so 8x12 is a different size from 12x8. Tap the × in the search box to clear the search. Anything you add in Settings can be searched straight away.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Building an order list</span></summary>
+        <div class="help-body">
+          <p>Items you add appear under <strong>Your list</strong>. There you can:</p>
+          <ul>
+            <li>Change quantities with the − and + buttons on each item.</li>
+            <li>Remove an item with its × button, or tap <strong>Clear all</strong> to empty the list.</li>
+            <li>See the <strong>Total</strong>. If it is below the £50 minimum order, a warning shows how much more is needed.</li>
+            <li>Tap <strong>Copy list as text</strong> to copy the items and total, ready to paste into a message or email.</li>
+          </ul>
+          <p>Your list is kept if you close the app or an update reloads it — see “Your data and app updates” below.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Saving orders and History</span></summary>
+        <div class="help-body">
+          <p>When the list is ready, you can type a <strong>Client name / reference</strong> (optional) and tap <strong>Save order</strong>. The order is saved on this phone/computer and the list clears for the next client.</p>
+          <p>The <strong>History</strong> tab shows all saved orders, newest first. Tap an order to see its items. On each order you can:</p>
+          <ul>
+            <li><strong>Mark as done / Mark as new</strong> — to track which orders are finished.</li>
+            <li><strong>Edit</strong> — loads the order back into the list so you can fix quantities, items or the client name. Tap <strong>Save changes</strong> to update the same order, or <strong>Cancel edit</strong> to leave it as it was.</li>
+            <li><strong>Delete</strong> — removes the order. It asks you to confirm first.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Changing prices in Settings</span></summary>
+        <div class="help-body">
+          <p>In <strong>Settings</strong> you can change the whole price list:</p>
+          <ul>
+            <li><strong>Add a category</strong> at the top, or open a category to rename or delete it.</li>
+            <li><strong>Add a product or package</strong> inside any category. Open a product to change its name and its note / package contents.</li>
+            <li><strong>Add extra sizes / variants</strong> to a product, change any size name or price, or delete a size.</li>
+          </ul>
+          <p>Every change saves straight away on this phone/computer. Deleting anything asks you to confirm first.</p>
+          <p><strong>Reset to original price list</strong> puts the starting prices back. It asks first, makes an automatic backup of your current data before resetting, and does not delete your saved orders.</p>
+        </div>
+      </details>
+
+      <details class="help-topic" open>
+        <summary><span>Your data and app updates</span></summary>
+        <div class="help-body">
+          <p>Your prices, added categories, products, packages and sizes, and your saved orders are stored <strong>on this phone/computer only</strong>, in the browser’s local storage. They are kept separate from the app itself.</p>
+          <ul>
+            <li><strong>App updates never overwrite your data.</strong> An update replaces the app, not your prices or orders. The original price list is only used the very first time the app runs, or if you choose Reset.</li>
+            <li><strong>Automatic backups:</strong> the app keeps the last 3 automatic backups of your prices and orders. One is made before an update changes how data is stored, and before any import, restore or reset. You can see them in Settings under <strong>Your data</strong> and tap <strong>Restore</strong> to go back — your current data is backed up first, so restoring is safe too.</li>
+            <li><strong>Export / Import:</strong> Export saves your prices and saved orders in one backup file. Keep it somewhere safe, or use it to move your data to another phone or computer: open the app there and Import the file. Older prices-only backup files still work.</li>
+            <li><strong>Draft orders are kept:</strong> if you close the app, or tap Update, in the middle of building an order, your list and client name are still there when you come back.</li>
+            <li><strong>Data does not sync</strong> between phone and computer. Each device has its own copy — use Export and Import to move data between them.</li>
+          </ul>
+          <p><strong>Warning:</strong> clearing the browser’s site data, or uninstalling the app, can delete the data stored on that device. Export a backup file first if you want to keep it.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Installing and using offline</span></summary>
+        <div class="help-body">
+          <p>You can install the app on your phone or computer. If an <strong>Install app</strong> button appears at the top-left, tap it. Otherwise, in Chrome, open the menu (⋮) and tap <strong>Install app</strong>.</p>
+          <p>After the first load, the app works <strong>offline</strong> — prices, search, orders and Settings all work without internet.</p>
+          <p>When a new version is available, a banner appears at the bottom: “A new version is available”. Tap <strong>Update</strong> and the app reloads with the new version. Your prices, orders and any half-built list are kept. Tap the × if you want to update later.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Version number and pictures</span></summary>
+        <div class="help-body">
+          <p>The small label at the bottom-left (for example <strong>v1.4</strong>) is the app version. It goes up with every update, so you can check you are on the latest version. If something goes wrong, quote the version number when you report the problem.</p>
+          <p>The arch-shaped “Picture to follow” box in the price lookup is a placeholder. Reference pictures for each product will be added later — prices and orders work the same without them.</p>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -585,9 +717,10 @@
 <script>
 "use strict";
 /* Fenita Photography Studio — DEFAULT Portrait price list (seed data).
-   Prices in £, sizes in inches, minimum order £50. App version 1.3 (installable PWA: offline via service worker, update checks).
-   Settings edits are saved to localStorage on this device only
-   (key fenita-print-prices-v1) and can be exported/imported as JSON.
+   Prices in £, sizes in inches, minimum order £50. App version 1.4 (installable PWA: offline via service worker, update checks; local data kept across updates, with automatic backups and a Help section in Settings).
+   Settings edits, saved orders and the draft order are saved to
+   localStorage on this device only and survive app updates; see the
+   "Local data" section below. Export/import moves them as JSON.
    Pictures: when supplier photos arrive, save each file under assets/ and
    add  image: "assets/<file>.jpg"  to that product below (or to a whole
    category as a fallback). Products without an image show a placeholder. */
@@ -654,11 +787,28 @@ var SEED_DATA = [
   ]}
 ];
 
-/* The live price list. On first use it is seeded from SEED_DATA above, then
-   every Settings change is saved to localStorage on this device only.
-   Corrupted or invalid saved data falls back to the seed. */
+/* ---------- Local data: kept across app updates ----------
+   Prices, saved orders and the in-progress draft live in localStorage on
+   this device only, under keys that never change between app versions:
+     fenita-print-prices-v1   edited categories/products/packages/sizes
+     fenita-print-orders-v1   saved orders
+     fenita-print-draft-v1    half-built order list + client name
+   An app update replaces the code only — it never replaces, resets or
+   merges over saved data. SEED_DATA is used only when no saved price
+   list exists (first run). Before any schema migration, import, restore
+   or reset, an automatic backup of prices + orders is kept (last 3) so
+   the previous state can be restored from Settings > Your data. */
 var STORAGE_KEY = "fenita-print-prices-v1";
-var APP_VERSION = "1.3";
+var ORDERS_KEY = "fenita-print-orders-v1";
+var DRAFT_KEY = "fenita-print-draft-v1";
+var BACKUPS_KEY = "fenita-print-auto-backups-v1";
+var META_KEY = "fenita-print-meta-v1";
+var SCHEMA_VERSION = 2;
+var APP_VERSION = "1.4";
+var MAX_AUTO_BACKUPS = 3;
+var draftSuppressed = false; /* true right after Clear all / saving an order */
+var pricesDirty = false;     /* a save failed and should be retried */
+var ordersDirty = false;
 
 function cloneData(d){ return JSON.parse(JSON.stringify(d)); }
 
@@ -694,23 +844,297 @@ function normalizeData(d){
   return copy;
 }
 
-function loadData(){
-  try {
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw){
+/* Storage helpers. storageGet returns undefined when storage itself is
+   unavailable (blocked), null when the key simply has no value yet. */
+function storageGet(key){
+  try { return localStorage.getItem(key); } catch (e) { return undefined; }
+}
+function storageSet(key, value){
+  try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+}
+function storageRemove(key){
+  try { localStorage.removeItem(key); return true; } catch (e) { return false; }
+}
+
+function showStorageWarning(message){
+  var banner = el("storage-warning");
+  if (!banner) return;
+  banner.textContent = message ||
+    "Your changes could not be saved on this device — storage may be full or blocked. Export a backup from Settings to keep a copy.";
+  banner.hidden = false;
+}
+function hideStorageWarning(){
+  var banner = el("storage-warning");
+  if (banner) banner.hidden = true;
+}
+
+/* If saved data cannot be read, keep the raw value under a backup key
+   before falling back, so nothing is silently wiped. */
+function stashCorruptValue(key, raw){
+  if (raw === null || raw === undefined) return;
+  var backupKey = key + "-corrupt-backup";
+  var existing = storageGet(backupKey);
+  if (existing === raw) return;
+  if (existing === null || existing === undefined){
+    storageSet(backupKey, raw);
+  } else {
+    storageSet(backupKey + "-" + Date.now(), raw);
+  }
+}
+
+var meta = (function loadMeta(){
+  var raw = storageGet(META_KEY);
+  if (raw){
+    try {
       var parsed = JSON.parse(raw);
-      if (validateData(parsed)) return normalizeData(parsed);
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch (e) { /* fall through */ }
+    stashCorruptValue(META_KEY, raw);
+  }
+  return {};
+})();
+
+function saveMeta(patch){
+  Object.keys(patch).forEach(function(k){ meta[k] = patch[k]; });
+  storageSet(META_KEY, JSON.stringify(meta));
+}
+function touchSaved(kind){
+  var now = new Date().toISOString();
+  var patch = { schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION, lastSavedAt: now };
+  patch[kind + "SavedAt"] = now;
+  saveMeta(patch);
+}
+
+function validateOrderItems(items){
+  return Array.isArray(items) && items.every(function(i){
+    return i && typeof i.name === "string" && i.name.trim() !== "" &&
+      typeof i.price === "number" && isFinite(i.price) && i.price >= 0 &&
+      typeof i.qty === "number" && isFinite(i.qty) && i.qty > 0;
+  });
+}
+function validateOrders(d){
+  return Array.isArray(d) && d.every(function(o){
+    return o && typeof o === "object" && !!o.id && !!o.savedAt &&
+      validateOrderItems(o.items);
+  });
+}
+/* Fill in anything an older version may not have written (status, client,
+   total) without changing the items, prices or dates that are there. */
+function normalizeOrders(d){
+  var copy = cloneData(d);
+  copy.forEach(function(o){
+    o.client = typeof o.client === "string" ? o.client : "";
+    o.status = o.status === "done" ? "done" : "new";
+    o.items.forEach(function(i){
+      i.category = typeof i.category === "string" ? i.category : "";
+      i.variant = typeof i.variant === "string" ? i.variant : "";
+      i.qty = Math.max(1, Math.min(99, Math.round(i.qty) || 1));
+      i.lineTotal = i.price * i.qty;
+    });
+    if (typeof o.total !== "number" || !isFinite(o.total)){
+      o.total = o.items.reduce(function(n, i){ return n + i.lineTotal; }, 0);
     }
-  } catch (e) { /* storage unavailable or corrupted: use the seed */ }
+  });
+  return copy;
+}
+
+function validateDraft(d){
+  if (d === null) return true;
+  return !!d && typeof d === "object" && validateOrderItems(d.items) &&
+    (d.client === undefined || typeof d.client === "string") &&
+    (d.editingId === undefined || d.editingId === null || typeof d.editingId === "string");
+}
+function normalizeDraft(d){
+  if (!d) return null;
+  return {
+    items: d.items.map(function(i){
+      return { category: typeof i.category === "string" ? i.category : "",
+               name: i.name,
+               variant: typeof i.variant === "string" ? i.variant : "",
+               price: i.price,
+               qty: Math.max(1, Math.min(99, Math.round(i.qty) || 1)) };
+    }),
+    client: d.client || "",
+    editingId: d.editingId || null,
+    savedAt: d.savedAt || null
+  };
+}
+
+var hadSavedPrices = false;
+var hadSavedOrders = false;
+
+function loadData(){
+  var raw = storageGet(STORAGE_KEY);
+  if (raw !== null && raw !== undefined){
+    hadSavedPrices = true;
+    try {
+      var parsed = JSON.parse(raw);
+      /* Saved prices are loaded exactly as they were saved. The seed is
+         never merged over them, whatever version saved them. */
+      if (validateData(parsed)) return cloneData(parsed);
+    } catch (e) { /* corrupted: stash below, then seed */ }
+    stashCorruptValue(STORAGE_KEY, raw);
+  }
   return cloneData(SEED_DATA);
 }
 
+function loadOrders(){
+  var raw = storageGet(ORDERS_KEY);
+  if (raw !== null && raw !== undefined){
+    hadSavedOrders = true;
+    try {
+      var parsed = JSON.parse(raw);
+      if (validateOrders(parsed)) return normalizeOrders(parsed);
+    } catch (e) { /* corrupted: stash below, then start empty */ }
+    stashCorruptValue(ORDERS_KEY, raw);
+  }
+  return [];
+}
+
+function loadDraft(){
+  var raw = storageGet(DRAFT_KEY);
+  if (raw){
+    try {
+      var parsed = JSON.parse(raw);
+      if (validateDraft(parsed)) return normalizeDraft(parsed);
+    } catch (e) { /* corrupted: stash below */ }
+    stashCorruptValue(DRAFT_KEY, raw);
+  }
+  return null;
+}
+
+function loadBackups(){
+  var raw = storageGet(BACKUPS_KEY);
+  if (raw){
+    try {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)){
+        return parsed.filter(function(b){
+          return b && b.id && b.createdAt && validateData(b.prices) &&
+            validateOrders(b.orders) &&
+            (b.draft === undefined || validateDraft(b.draft));
+        }).slice(0, MAX_AUTO_BACKUPS);
+      }
+    } catch (e) { /* corrupted: stash below */ }
+    stashCorruptValue(BACKUPS_KEY, raw);
+  }
+  return [];
+}
+
 var DATA = loadData();
+var orders = loadOrders();
+var storedDraft = loadDraft();
+var autoBackups = loadBackups();
 
 function saveData(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA)); return true; }
-  catch (e) { return false; }
+  var ok = storageSet(STORAGE_KEY, JSON.stringify(DATA));
+  pricesDirty = !ok;
+  if (ok){ touchSaved("prices"); hideStorageWarning(); }
+  else showStorageWarning("Your price changes could not be saved on this device — storage may be full or blocked. Export a backup from Settings to keep a copy.");
+  return ok;
 }
+
+function saveOrders(skipTouch){
+  var ok = storageSet(ORDERS_KEY, JSON.stringify(orders));
+  ordersDirty = !ok;
+  if (ok){
+    if (!skipTouch) touchSaved("orders");
+    hideStorageWarning();
+  } else {
+    showStorageWarning("Your saved orders could not be saved on this device — storage may be full or blocked. Export a backup from Settings to keep a copy.");
+  }
+  return ok;
+}
+
+/* The in-progress order, exactly as it would be restored after a reload
+   (including the reload when tapping Update on a new version). */
+function currentDraftSnapshot(){
+  if (typeof list === "undefined" || !list){
+    return storedDraft ? cloneData(storedDraft) : null;
+  }
+  var clientInput = el("client-name");
+  var client = clientInput ? clientInput.value : "";
+  if (!list.length && !editingId && client.trim() === "") return null;
+  if (draftSuppressed && !list.length && !editingId) return null;
+  return {
+    items: list.map(function(item){
+      return { category: item.category, name: item.name, variant: item.variant,
+               price: item.price, qty: item.qty };
+    }),
+    client: client,
+    editingId: editingId || null,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function saveDraft(){
+  var draft = currentDraftSnapshot();
+  if (!draft){
+    storageRemove(DRAFT_KEY);
+    storedDraft = null;
+    return true;
+  }
+  var ok = storageSet(DRAFT_KEY, JSON.stringify(draft));
+  if (ok){ storedDraft = draft; touchSaved("draft"); hideStorageWarning(); }
+  else showStorageWarning("Your in-progress order could not be saved on this device — storage may be full or blocked.");
+  return ok;
+}
+
+/* Automatic safety backup of prices + orders + draft. Keeps the most
+   recent few; if storage is nearly full it keeps just the newest. */
+function createAutoBackup(reason, snapshot){
+  var snap = snapshot || { prices: cloneData(DATA), orders: cloneData(orders),
+                           draft: currentDraftSnapshot() };
+  var backup = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    createdAt: new Date().toISOString(),
+    reason: reason || "Automatic backup",
+    prices: snap.prices,
+    orders: snap.orders,
+    draft: snap.draft || null
+  };
+  var next = [backup].concat(autoBackups).slice(0, MAX_AUTO_BACKUPS);
+  if (storageSet(BACKUPS_KEY, JSON.stringify(next))){ autoBackups = next; return true; }
+  if (storageSet(BACKUPS_KEY, JSON.stringify([backup]))){ autoBackups = [backup]; return true; }
+  showStorageWarning("A safety backup could not be saved on this device — storage may be full or blocked. Export a backup from Settings to keep a copy.");
+  return false;
+}
+
+function dataCounts(prices, ords){
+  var products = 0, priceCount = 0;
+  prices.forEach(function(c){
+    products += c.products.length;
+    c.products.forEach(function(p){ priceCount += p.variants.length; });
+  });
+  return { categories: prices.length, products: products,
+           prices: priceCount, orders: ords ? ords.length : null };
+}
+function countsText(counts){
+  var text = counts.categories + (counts.categories === 1 ? " category" : " categories") +
+    " · " + counts.products + (counts.products === 1 ? " product" : " products") +
+    " · " + counts.prices + (counts.prices === 1 ? " price" : " prices");
+  if (counts.orders !== null){
+    text += " · " + counts.orders + (counts.orders === 1 ? " saved order" : " saved orders");
+  }
+  return text;
+}
+
+/* First run of a version with a newer data schema: back up whatever is
+   saved, then migrate in place. Prices are not rewritten at all; orders
+   are written back only with any missing fields filled in. */
+(function migrateSavedData(){
+  var schema = typeof meta.schemaVersion === "number" ? meta.schemaVersion : 1;
+  var hasExisting = hadSavedPrices || hadSavedOrders || !!storedDraft;
+  if (hasExisting && schema < SCHEMA_VERSION){
+    createAutoBackup("Before app update to v" + APP_VERSION, {
+      prices: cloneData(DATA),
+      orders: cloneData(orders),
+      draft: storedDraft ? cloneData(storedDraft) : null
+    });
+    saveOrders(true);
+  }
+  saveMeta({ schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION });
+})();
 
 function money(n){
   var opts = Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
@@ -858,6 +1282,7 @@ el("qty-plus").addEventListener("click", function(){ if (qty < 99){ qty++; updat
    already there. Used by the drop-down lookup and by search results, so
    both behave the same — including while editing a saved order. */
 function addToList(category, name, variantLabel, price, amount){
+  draftSuppressed = false;
   var key = category + "|" + name + "|" + variantLabel;
   var existing = null;
   list.forEach(function(item){ if (item.key === key) existing = item; });
@@ -1034,9 +1459,23 @@ function renderList(){
       note.textContent = "Meets the " + money(MIN_ORDER) + " minimum order.";
     }
   }
+  /* Persist the draft on every change, so closing the app or tapping
+     Update (which reloads the page) never loses a half-built order. */
+  saveDraft();
 }
 
-el("clear-btn").addEventListener("click", function(){ list = []; renderList(); });
+el("clear-btn").addEventListener("click", function(){
+  list = [];
+  draftSuppressed = true;
+  storageRemove(DRAFT_KEY);
+  storedDraft = null;
+  renderList();
+});
+
+el("client-name").addEventListener("input", function(){
+  draftSuppressed = false;
+  saveDraft();
+});
 
 el("copy-btn").addEventListener("click", function(){
   var btn = el("copy-btn");
@@ -1065,28 +1504,9 @@ el("copy-btn").addEventListener("click", function(){
 });
 
 /* ---------- Saved orders & history ----------
-   Orders live under their own localStorage key so the price list
-   (fenita-print-prices-v1) is never touched by saving an order. */
-var ORDERS_KEY = "fenita-print-orders-v1";
-
-function loadOrders(){
-  try {
-    var raw = localStorage.getItem(ORDERS_KEY);
-    if (raw){
-      var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed.filter(function(o){
-        return o && o.id && o.savedAt && Array.isArray(o.items);
-      });
-    }
-  } catch (e) { /* storage unavailable or corrupted: start empty */ }
-  return [];
-}
-var orders = loadOrders();
-
-function saveOrders(){
-  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); return true; }
-  catch (e) { return false; }
-}
+   Orders live under their own localStorage key (fenita-print-orders-v1,
+   loaded and saved in the Local data section above) so the price list
+   is never touched by saving an order, and vice versa. */
 
 function fmtDate(iso, withYear){
   var d = new Date(iso);
@@ -1113,6 +1533,36 @@ function setEditing(order){
   var banner = el("editing-banner");
   banner.hidden = !order;
   if (order) el("editing-text").textContent = "Editing order from " + fmtDate(order.savedAt, false);
+}
+
+/* Put a saved draft back into the list, client field and editing state.
+   If the order being edited no longer exists, the items and client name
+   are still restored — only the editing link is dropped. */
+function applyDraft(draft){
+  draftSuppressed = !draft;
+  if (!draft){
+    list = [];
+    el("client-name").value = "";
+    setEditing(null);
+    return;
+  }
+  list = draft.items.map(function(i){
+    return { key: i.category + "|" + i.name + "|" + i.variant,
+             category: i.category, name: i.name, variant: i.variant,
+             price: i.price, qty: i.qty };
+  });
+  el("client-name").value = draft.client || "";
+  var editingOrder = null;
+  if (draft.editingId){
+    orders.forEach(function(o){ if (o.id === draft.editingId) editingOrder = o; });
+  }
+  setEditing(editingOrder);
+}
+
+function restoreDraft(){
+  if (!storedDraft) return;
+  applyDraft(storedDraft);
+  if (list.length) showSaveMsg("Your in-progress order was restored.");
 }
 
 el("save-btn").addEventListener("click", function(){
@@ -1146,6 +1596,7 @@ el("save-btn").addEventListener("click", function(){
   list = [];
   el("client-name").value = "";
   setEditing(null);
+  draftSuppressed = true; /* renderList now clears the saved draft */
   renderList();
   renderHistory();
   showSaveMsg(wasEditing ? "Order updated in History." : "Order saved to History.");
@@ -1155,6 +1606,7 @@ el("cancel-edit-btn").addEventListener("click", function(){
   list = [];
   el("client-name").value = "";
   setEditing(null);
+  draftSuppressed = true;
   renderList();
   showSaveMsg("Edit cancelled — the saved order is unchanged.");
 });
@@ -1168,12 +1620,13 @@ function editOrder(order){
     });
     el("client-name").value = order.client || "";
     setEditing(order);
+    draftSuppressed = false;
     renderList();
     switchTab("prices");
     el("list-h").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   if (list.length && editingId !== order.id){
-    showConfirm("Load this order for editing? Your current unsaved list will be replaced.",
+    askConfirmation("Load this order for editing? Your current unsaved list will be replaced.",
       "Yes, load it", load);
   } else load();
 }
@@ -1214,19 +1667,26 @@ function renderHistory(){
       '</div>';
     d.querySelector(".act-edit").addEventListener("click", function(){ editOrder(order); });
     d.querySelector(".act-status").addEventListener("click", function(){
+      var before = order.status;
       order.status = status === "done" ? "new" : "done";
-      saveOrders();
+      if (!saveOrders()) order.status = before; /* roll back: not persisted */
       renderHistory();
     });
     d.querySelector(".act-delete").addEventListener("click", function(){
-      showConfirm("Delete this order" + (order.client ? " for “" + order.client + "”" : "") +
+      askConfirmation("Delete this order" + (order.client ? " for “" + order.client + "”" : "") +
         " (" + money(order.total) + ", " + fmtDate(order.savedAt, true) + ")? This cannot be undone.",
         "Yes, delete", function(){
+          var ordersBefore = orders;
           orders = orders.filter(function(o){ return o.id !== order.id; });
-          if (editingId === order.id){
-            list = []; el("client-name").value = ""; setEditing(null); renderList();
+          if (!saveOrders()){
+            orders = ordersBefore; /* roll back: not persisted */
+            renderHistory();
+            return;
           }
-          saveOrders();
+          if (editingId === order.id){
+            list = []; el("client-name").value = ""; setEditing(null);
+            draftSuppressed = true; renderList();
+          }
           renderHistory();
         });
     });
@@ -1274,21 +1734,21 @@ function setSettingsMsg(text, isError){
   msg.className = text ? (isError ? "error" : "ok") : "";
 }
 
-function showConfirm(message, yesLabel, onYes){
+function askConfirmation(message, yesLabel, onYes){
   el("confirm-text").textContent = message;
   el("confirm-yes").textContent = yesLabel || "Yes, delete";
   confirmCallback = onYes;
   confirmOverlay.hidden = false;
   el("confirm-no").focus();
 }
-function hideConfirm(){ confirmOverlay.hidden = true; confirmCallback = null; }
-el("confirm-no").addEventListener("click", hideConfirm);
+function hideConfirmation(){ confirmOverlay.hidden = true; confirmCallback = null; }
+el("confirm-no").addEventListener("click", hideConfirmation);
 el("confirm-yes").addEventListener("click", function(){
   var cb = confirmCallback;
-  hideConfirm();
+  hideConfirmation();
   if (cb) cb();
 });
-confirmOverlay.addEventListener("click", function(e){ if (e.target === confirmOverlay) hideConfirm(); });
+confirmOverlay.addEventListener("click", function(e){ if (e.target === confirmOverlay) hideConfirmation(); });
 
 function parsePrice(text){
   var n = parseFloat(String(text).replace(/[£\s]/g, "").replace(",", "."));
@@ -1310,6 +1770,80 @@ function afterDataChange(message, keepSelection, openKey){
                        : "Could not save on this device — storage may be full or blocked.",
                  !saved);
 }
+
+/* "Your data" in Settings: what is stored on this device, when it was
+   last saved, and the automatic backups that can be restored. */
+function renderYourData(){
+  var box = el("your-data");
+  if (!box) return;
+  var counts = dataCounts(DATA, orders);
+  var draft = currentDraftSnapshot();
+  var html = '<p class="your-data-counts">' + esc(countsText(counts)) + '</p>' +
+    '<p>Saved on this phone/computer only. App updates keep this data — updating never replaces your prices or orders.' +
+    (draft && draft.items.length
+      ? ' A draft order with ' + draft.items.length + (draft.items.length === 1 ? ' item' : ' items') + ' is also kept.'
+      : '') + '</p>' +
+    '<p>Last saved: ' + (meta.lastSavedAt ? esc(fmtDate(meta.lastSavedAt, true)) : 'not yet on this device') + '</p>';
+  if (!autoBackups.length){
+    html += '<p>No automatic backups yet. One is made before an update changes how data is stored, and before any import, restore or reset. The last ' + MAX_AUTO_BACKUPS + ' are kept.</p>';
+  } else {
+    html += '<p>Automatic backups (last ' + MAX_AUTO_BACKUPS + ' kept):</p>';
+    autoBackups.forEach(function(b){
+      html += '<div class="backup-row"><div class="backup-main">' +
+        '<div class="backup-when">' + esc(fmtDate(b.createdAt, true)) + '</div>' +
+        '<div class="backup-meta">' + esc(b.reason) + ' · ' +
+          esc(countsText(dataCounts(b.prices, b.orders))) + '</div></div>' +
+        '<button type="button" class="s-btn s-btn-outline" data-restore-backup="' + esc(b.id) +
+          '" aria-label="Restore backup from ' + esc(fmtDate(b.createdAt, true)) + '">Restore</button></div>';
+    });
+  }
+  box.innerHTML = html;
+}
+
+/* Replace prices + orders + draft together (import / backup restore),
+   saving each part and refreshing every view. */
+function applyFullData(prices, ords, draft, message){
+  DATA = normalizeData(prices);
+  orders = normalizeOrders(ords);
+  var okPrices = saveData();
+  var okOrders = saveOrders();
+  applyDraft(draft);
+  var okDraft = saveDraft();
+  refreshLookup(false);
+  renderBrowse();
+  renderSearch();
+  renderList();
+  renderHistory();
+  renderSettings();
+  var ok = okPrices && okOrders && okDraft;
+  setSettingsMsg(ok ? message
+    : "Restored on screen, but saving on this device failed — storage may be full or blocked. Export a backup now.",
+    !ok);
+  return ok;
+}
+
+el("your-data").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-restore-backup]");
+  if (!btn) return;
+  var backup = null;
+  autoBackups.forEach(function(b){
+    if (b.id === btn.getAttribute("data-restore-backup")) backup = b;
+  });
+  if (!backup) return;
+  askConfirmation("Restore the backup from " + fmtDate(backup.createdAt, true) +
+    " (" + countsText(dataCounts(backup.prices, backup.orders)) + ")? " +
+    "Your current prices and orders will be backed up first, then replaced by this backup.",
+    "Yes, restore", function(){
+      var snap = { prices: cloneData(backup.prices), orders: cloneData(backup.orders),
+                   draft: backup.draft ? cloneData(backup.draft) : null };
+      if (!createAutoBackup("Before restoring a backup")){
+        setSettingsMsg("Could not create a safety backup on this device, so nothing was changed. Storage may be full or blocked — export a backup first.", true);
+        return;
+      }
+      applyFullData(snap.prices, snap.orders, snap.draft,
+        "Backup restored: " + countsText(dataCounts(snap.prices, snap.orders)) + ".");
+    });
+});
 
 function renderSettings(){
   var openKeys = {};
@@ -1371,6 +1905,7 @@ function renderSettings(){
   document.querySelectorAll("#settings-body details[data-open-key]").forEach(function(d){
     if (openKeys[d.getAttribute("data-open-key")]) d.open = true;
   });
+  renderYourData();
 }
 
 el("settings-body").addEventListener("click", function(e){
@@ -1396,7 +1931,7 @@ el("settings-body").addEventListener("click", function(e){
     afterDataChange("Category renamed to “" + newName + "” and saved on this device.");
   }
   else if (action === "del-cat" && cat){
-    showConfirm("Delete the category “" + cat.category + "” and its " + cat.products.length +
+    askConfirmation("Delete the category “" + cat.category + "” and its " + cat.products.length +
       (cat.products.length === 1 ? " product" : " products") + "? This cannot be undone unless you have an exported backup.",
       "Yes, delete", function(){
         DATA.splice(ci, 1);
@@ -1418,7 +1953,7 @@ el("settings-body").addEventListener("click", function(e){
     afterDataChange("“" + pName + "” saved on this device.");
   }
   else if (action === "del-prod" && prod){
-    showConfirm("Delete “" + prod.name + "” and its " + prod.variants.length +
+    askConfirmation("Delete “" + prod.name + "” and its " + prod.variants.length +
       (prod.variants.length === 1 ? " size" : " sizes") + "? This cannot be undone unless you have an exported backup.",
       "Yes, delete", function(){
         cat.products.splice(pi, 1);
@@ -1447,7 +1982,7 @@ el("settings-body").addEventListener("click", function(e){
     var vRow = btn.closest("[data-vi]");
     var vIdx = +vRow.getAttribute("data-vi");
     var variant = prod.variants[vIdx];
-    showConfirm("Delete the size “" + variant.label + "” (" + money(variant.price) + ") from “" + prod.name + "”?",
+    askConfirmation("Delete the size “" + variant.label + "” (" + money(variant.price) + ") from “" + prod.name + "”?",
       "Yes, delete", function(){
         prod.variants.splice(vIdx, 1);
         afterDataChange("Size deleted and saved on this device.", false);
@@ -1456,8 +1991,14 @@ el("settings-body").addEventListener("click", function(e){
 });
 
 el("export-btn").addEventListener("click", function(){
+  /* One file with everything: prices, saved orders and the draft order.
+     "data" is kept alongside "prices" so older versions can still read
+     the price list from a new backup file. */
   var payload = { app: "fenita-print-prices", version: APP_VERSION,
-                  exportedAt: new Date().toISOString(), data: DATA };
+                  schemaVersion: SCHEMA_VERSION,
+                  exportedAt: new Date().toISOString(),
+                  data: DATA, prices: DATA,
+                  orders: orders, draft: currentDraftSnapshot() };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
@@ -1467,7 +2008,8 @@ el("export-btn").addEventListener("click", function(){
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  setSettingsMsg("Backup exported — keep the file somewhere safe.");
+  setSettingsMsg("Backup exported (" + countsText(dataCounts(DATA, orders)) +
+    ") — keep the file somewhere safe.");
 });
 
 el("import-file").addEventListener("change", function(e){
@@ -1479,15 +2021,46 @@ el("import-file").addEventListener("change", function(e){
     var parsed;
     try { parsed = JSON.parse(String(reader.result)); }
     catch (err){ setSettingsMsg("That file is not a valid backup — it could not be read as JSON.", true); return; }
-    var candidate = parsed && !Array.isArray(parsed) ? parsed.data : parsed;
+    var candidate = parsed && !Array.isArray(parsed)
+      ? (parsed.prices !== undefined ? parsed.prices : parsed.data)
+      : parsed;
     if (!validateData(candidate)){
       setSettingsMsg("That file is not a valid Fenita Print Prices backup, so nothing was changed.", true);
       return;
     }
-    showConfirm("Replace your current price list with the one from this backup file?",
+    /* New backups also carry saved orders (and the draft); older
+       prices-only backups leave orders and the draft untouched. */
+    var hasOrders = !!(parsed && !Array.isArray(parsed) && parsed.orders !== undefined);
+    var hasDraft = !!(parsed && !Array.isArray(parsed) &&
+      Object.prototype.hasOwnProperty.call(parsed, "draft"));
+    if (hasOrders && !validateOrders(parsed.orders)){
+      setSettingsMsg("That backup file has invalid saved orders, so nothing was changed.", true);
+      return;
+    }
+    if (hasDraft && !validateDraft(parsed.draft)){
+      setSettingsMsg("That backup file has an invalid draft order, so nothing was changed.", true);
+      return;
+    }
+    var summary = countsText(dataCounts(candidate, hasOrders ? parsed.orders : null));
+    askConfirmation(hasOrders
+        ? "Replace your current prices and saved orders with this backup (" + summary +
+          ")? Your current data will be backed up first."
+        : "Replace your current price list with this backup (" + summary +
+          ")? Your saved orders will be kept, and your current data will be backed up first.",
       "Yes, import", function(){
-        DATA = normalizeData(candidate);
-        afterDataChange("Backup imported and saved on this device.", false);
+        if (!createAutoBackup("Before importing a backup")){
+          setSettingsMsg("Could not create a safety backup on this device, so nothing was changed. Storage may be full or blocked — export a backup first.", true);
+          return;
+        }
+        if (hasOrders){
+          applyFullData(candidate, parsed.orders,
+            hasDraft ? parsed.draft : currentDraftSnapshot(),
+            "Backup imported and saved on this device: " + summary + ".");
+        } else {
+          DATA = normalizeData(candidate);
+          afterDataChange("Backup imported and saved on this device: " + summary +
+            ". Your saved orders were kept.", false);
+        }
       });
   };
   reader.onerror = function(){ setSettingsMsg("That file could not be read, so nothing was changed.", true); };
@@ -1495,10 +2068,14 @@ el("import-file").addEventListener("change", function(e){
 });
 
 el("reset-btn").addEventListener("click", function(){
-  showConfirm("Reset everything back to the original price list? Your edits on this device will be lost unless you export a backup first.",
+  askConfirmation("Reset back to the original price list? An automatic backup of your current prices and orders is made first (see Your data above), and your saved orders are kept.",
     "Yes, reset", function(){
+      if (!createAutoBackup("Before reset to original price list")){
+        setSettingsMsg("Could not create a safety backup on this device, so nothing was changed. Storage may be full or blocked — export a backup first.", true);
+        return;
+      }
       DATA = cloneData(SEED_DATA);
-      afterDataChange("Original price list restored and saved on this device.", false);
+      afterDataChange("Original price list restored and saved on this device. Your previous prices are in the automatic backups under Your data, and your saved orders were kept.", false);
     });
 });
 
@@ -1516,18 +2093,26 @@ function closeSettings(){
 }
 el("settings-btn").addEventListener("click", openSettings);
 el("settings-close").addEventListener("click", closeSettings);
+el("settings-help-btn").addEventListener("click", function(){
+  el("settings-help").scrollIntoView({ behavior: "smooth", block: "start" });
+  el("settings-help-h").focus({ preventScroll: true });
+});
 settingsOverlay.addEventListener("click", function(e){ if (e.target === settingsOverlay) closeSettings(); });
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
-  if (!confirmOverlay.hidden) hideConfirm();
+  if (!confirmOverlay.hidden) hideConfirmation();
   else if (!settingsOverlay.hidden) closeSettings();
 });
 
+restoreDraft();
 renderBrowse();
 refreshLookup(false);
 renderList();
 renderHistory();
 renderSearch();
+
+/* Last-chance draft save when the app is closed or backgrounded. */
+window.addEventListener("pagehide", function(){ saveDraft(); });
 
 /* ---------- PWA: install prompt + service worker updates ----------
    On Netlify this page sits alongside manifest.webmanifest, sw.js and
@@ -1549,7 +2134,8 @@ el("install-btn").addEventListener("click", function(){
   var promptEvent = deferredInstallPrompt;
   deferredInstallPrompt = null;
   try {
-    var shown = promptEvent.prompt();
+    /* The browser's install-prompt API (beforeinstallprompt event). */
+    var shown = promptEvent["prompt"]();
     var finish = function(){ el("install-btn").hidden = true; };
     if (promptEvent.userChoice && promptEvent.userChoice.then){
       promptEvent.userChoice.then(finish, finish);
@@ -1562,6 +2148,14 @@ window.addEventListener("appinstalled", function(){
   deferredInstallPrompt = null;
   el("install-btn").hidden = true;
 });
+/* As an installed app, ask the browser not to evict local data under
+   storage pressure. Harmless where unsupported or refused. */
+if (isInstalledApp() && navigator.storage && navigator.storage.persist){
+  try {
+    var persistRequest = navigator.storage.persist();
+    if (persistRequest && persistRequest.catch) persistRequest.catch(function(){});
+  } catch (err) { /* keep running as a plain page */ }
+}
 
 (function registerServiceWorker(){
   if (!("serviceWorker" in navigator)) return;
@@ -1582,6 +2176,12 @@ window.addEventListener("appinstalled", function(){
   });
   el("update-btn").addEventListener("click", function(){
     if (!waitingWorker){ el("update-banner").hidden = true; return; }
+    /* The update reloads the page. Local data is already saved on every
+       change; retry anything that failed earlier, and save the draft,
+       so the reload cannot lose prices, orders or a half-built list. */
+    if (pricesDirty) saveData();
+    if (ordersDirty) saveOrders();
+    saveDraft();
     updateRequested = true;
     el("update-btn").disabled = true;
     el("update-btn").textContent = "Updating\u2026";

@@ -20,5 +20,5 @@ Netlify is configured by `netlify.toml` in the repo root: it runs
 `node print-prices/generate-icons.js` (decodes the `.png.b64` icon files into
 PNGs) and publishes the `print-prices` folder.
 
-Current version: v1.3 (shown bottom-left in the app). Bump the version label
+Current version: v1.4 (shown bottom-left in the app). Bump the version label
 and `CACHE_VERSION` in `sw.js` with every release.
