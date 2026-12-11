@@ -24,6 +24,13 @@ Tap **Settings** (top right) to:
 - Add extra sizes/variants, change any price, delete a size.
 - **Reset to original price list** restores the starting prices (an automatic backup is saved first).
 
+## Reordering
+
+In Settings, use the ↑ and ↓ buttons next to a category, product/package or
+size to move it up or down. The order applies everywhere — dropdowns, search
+results and the full price list — is saved on this device, kept across app
+updates, and included in the export backup.
+
 ## Your data and app updates
 
 - Your prices, added packages/items and saved orders are stored **on this phone/computer only**, in the browser's local storage — separate from the app code.

@@ -365,9 +365,17 @@
   details.s-cat{background:var(--surface);border:1px solid var(--line);border-radius:28px;
     margin:14px 0;padding:4px 20px 18px}
   details.s-cat>summary,details.s-prod>summary{cursor:pointer;list-style:none;
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 6px}
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
   details.s-cat>summary::-webkit-details-marker,details.s-prod>summary::-webkit-details-marker{display:none}
   details.s-cat>summary{font-family:var(--serif-display);font-weight:500;font-size:1.55rem}
+  .s-summary-name{flex:1 1 130px;min-width:0}
+  .s-move-group{flex:none;display:inline-flex;gap:6px;align-items:center}
+  .s-move-btn{flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;cursor:pointer;
+    border:1px solid #CFC4AE;background:var(--surface);color:var(--ink);
+    font-size:1.15rem;line-height:1;padding:0;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .s-move-btn:hover:not(:disabled){background:var(--accent-soft);border-color:#B9A888}
+  .s-move-btn:disabled{opacity:.32;cursor:not-allowed}
+  .s-var-row .s-move-group{gap:6px}
   details.s-prod{background:var(--surface-2);border:1px solid var(--line);border-radius:22px;
     margin:12px 0;padding:2px 16px 16px}
   details.s-prod>summary{font-weight:600;font-size:1.12rem}
@@ -591,7 +599,7 @@
   <footer>© 2026 Fenita Photography Studio</footer>
 </main>
 
-<div class="version-label" aria-label="App version 1.5">v1.5</div>
+<div class="version-label" aria-label="App version 1.6">v1.6</div>
 
 <div class="update-banner" id="update-banner" hidden role="status">
   <span class="update-banner-text">A new version is available</span>
@@ -608,7 +616,7 @@
         <button type="button" class="s-btn s-btn-outline" id="settings-close">Close</button>
       </div>
     </div>
-    <p class="settings-intro">Edit categories, products, packages, sizes and category pictures. Changes save on this phone/computer and are kept when the app updates. Use Export backup below to carry them to another device.</p>
+    <p class="settings-intro">Edit categories, products, packages, sizes and category pictures. Use the ↑ and ↓ buttons to reorder categories, products/packages and sizes. Changes save on this phone/computer and are kept when the app updates. Use Export backup below to carry them to another device.</p>
     <p id="settings-msg" aria-live="polite"></p>
     <div id="settings-body"></div>
     <div class="s-backup">
@@ -690,9 +698,25 @@
             <li><strong>Add a category</strong> at the top, or open a category to rename or delete it.</li>
             <li><strong>Add a product or package</strong> inside any category. Open a product to change its name and its note / package contents.</li>
             <li><strong>Add extra sizes / variants</strong> to a product, change any size name or price, or delete a size.</li>
+            <li><strong>Reorder</strong> categories, products/packages and sizes with the ↑ and ↓ buttons — see “Reordering in Settings” below.</li>
           </ul>
           <p>Every change saves straight away on this phone/computer. Deleting anything asks you to confirm first. Category pictures are covered in “Category pictures” below.</p>
           <p><strong>Reset to original price list</strong> puts the starting prices back. It asks first, makes an automatic backup of your current data before resetting, and does not delete your saved orders.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Reordering in Settings</span></summary>
+        <div class="help-body">
+          <p>In <strong>Settings</strong>, use the <strong>↑</strong> (move up) and <strong>↓</strong> (move down) buttons to change the order things appear in:</p>
+          <ul>
+            <li><strong>Categories</strong> — the ↑ ↓ buttons next to a category name move that whole category up or down. Its picture, products and prices move with it.</li>
+            <li><strong>Products and packages</strong> — open a category, then use the ↑ ↓ buttons next to a product or package (for example to move a package higher in Packages, or Canvas Prints above Framed Prints in Wall Art).</li>
+            <li><strong>Sizes / variants</strong> — open a product and use the ↑ ↓ buttons on a size row to move that size up or down within the product.</li>
+          </ul>
+          <p>Each tap swaps the item with its neighbour and <strong>saves straight away</strong>. The ↑ button is greyed out at the top of a list and ↓ at the bottom, because there is nowhere further to move. Tap repeatedly to move an item further.</p>
+          <p>The new order is used <strong>everywhere</strong>: the Category, Product and Size drop-downs, search results, Browse the full price list, and Settings itself. Saved orders in History are not changed.</p>
+          <p>Your order is saved <strong>on this phone/computer only</strong>, like your prices, and is <strong>kept when the app updates</strong> — an update never resets it. It is included in the <strong>Export backup</strong> file, so export a backup to carry your order (with your prices) to another device.</p>
         </div>
       </details>
 
@@ -737,7 +761,7 @@
       <details class="help-topic">
         <summary><span>Version number and pictures</span></summary>
         <div class="help-body">
-          <p>The small label at the bottom-left (for example <strong>v1.5</strong>) is the app version. It goes up with every update, so you can check you are on the latest version. If something goes wrong, quote the version number when you report the problem.</p>
+          <p>The small label at the bottom-left (for example <strong>v1.6</strong>) is the app version. It goes up with every update, so you can check you are on the latest version. If something goes wrong, quote the version number when you report the problem.</p>
           <p>Category pictures are off by default to save screen space. See “Category pictures” above for uploading a picture for each category and turning pictures on.</p>
         </div>
       </details>
@@ -758,8 +782,9 @@
 <script>
 "use strict";
 /* Fenita Photography Studio — DEFAULT Portrait price list (seed data).
-   Prices in £, sizes in inches, minimum order £50. App version 1.5 (category
-   pictures uploaded in Settings with a Show pictures on/off switch, off by
+   Prices in £, sizes in inches, minimum order £50. App version 1.6 (reorder
+   categories, products/packages and sizes in Settings with up/down buttons;
+   category pictures uploaded in Settings with a Show pictures on/off switch, off by
    default; installable PWA: offline via service worker, update checks; local
    data kept across updates, with automatic backups and Help in Settings).
    Settings edits, saved orders, the draft order and category pictures are
@@ -849,7 +874,7 @@ var BACKUPS_KEY = "fenita-print-auto-backups-v1";
 var META_KEY = "fenita-print-meta-v1";
 var PICTURES_KEY = "fenita-print-category-pictures-v1";
 var SCHEMA_VERSION = 3;
-var APP_VERSION = "1.5";
+var APP_VERSION = "1.6";
 var MAX_AUTO_BACKUPS = 3;
 var draftSuppressed = false; /* true right after Clear all / saving an order */
 var pricesDirty = false;     /* a save failed and should be retried */
@@ -1926,10 +1951,7 @@ function afterDataChange(message, keepSelection, openKey){
   renderBrowse();
   renderSearch();
   renderSettings();
-  if (openKey){
-    var d = document.querySelector('#settings-body details[data-open-key="' + openKey + '"]');
-    if (d) d.open = true;
-  }
+  if (openKey) openSettingsDetails(openKey);
   setSettingsMsg(saved ? (message || "Saved on this device.")
                        : "Could not save on this device — storage may be full or blocked.",
                  !saved);
@@ -2025,6 +2047,30 @@ el("your-data").addEventListener("click", function(e){
     });
 });
 
+/* Stable open-state keys, so an open category/product stays open (and
+   follows the item) when it is reordered in Settings. */
+function catOpenKey(c){ return "cat:" + c.id; }
+function prodOpenKey(c, prod){ return "prod:" + c.id + ":" + prod.name; }
+function openSettingsDetails(key){
+  document.querySelectorAll("#settings-body details[data-open-key]").forEach(function(d){
+    if (d.getAttribute("data-open-key") === key) d.open = true;
+  });
+}
+/* Up/down reorder buttons. Order is simply the order of the saved arrays,
+   so moving swaps neighbours and saveData() persists it like any price
+   edit — kept across updates and included in the export backup. */
+function moveButtonsHtml(kind, label, index, total, ci, pi, vi){
+  var attrs = ' data-ci="' + ci + '"' +
+    (pi === null || pi === undefined ? '' : ' data-pi="' + pi + '"') +
+    (vi === null || vi === undefined ? '' : ' data-vi="' + vi + '"');
+  return '<span class="s-move-group">' +
+    '<button type="button" class="s-move-btn" data-action="move-' + kind + '-up"' + attrs +
+      ' aria-label="Move ' + esc(label) + ' up"' + (index <= 0 ? ' disabled' : '') + '>\u2191</button>' +
+    '<button type="button" class="s-move-btn" data-action="move-' + kind + '-down"' + attrs +
+      ' aria-label="Move ' + esc(label) + ' down"' + (index >= total - 1 ? ' disabled' : '') + '>\u2193</button>' +
+    '</span>';
+}
+
 function renderSettings(){
   var openKeys = {};
   document.querySelectorAll("#settings-body details[data-open-key]").forEach(function(d){
@@ -2042,12 +2088,14 @@ function renderSettings(){
       '<span class="knob" aria-hidden="true"></span></button></div></div>' +
     '<div class="s-add-cat"><span class="s-label">New category</span>' +
     '<div class="s-row"><input class="s-input" id="new-cat-name" type="text" placeholder="e.g. Gifts" aria-label="New category name">' +
-    '<button type="button" class="s-btn" data-action="add-cat">Add category</button></div></div>';
+    '<button type="button" class="s-btn" data-action="add-cat">Add category</button></div></div>' +
+    '<p class="settings-intro">Use the \u2191 and \u2193 buttons next to a category, product/package or size to reorder it. The order saves straight away and is used in the drop-downs, search and full price list.</p>';
 
   DATA.forEach(function(c, ci){
-    html += '<details class="s-cat" data-open-key="cat-' + ci + '">' +
-      '<summary><span>' + esc(c.category) + '</span><span class="s-count">' +
-        c.products.length + (c.products.length === 1 ? " product" : " products") + '</span></summary>' +
+    html += '<details class="s-cat" data-open-key="' + esc(catOpenKey(c)) + '">' +
+      '<summary><span class="s-summary-name">' + esc(c.category) + '</span><span class="s-count">' +
+        c.products.length + (c.products.length === 1 ? " product" : " products") + '</span>' +
+        moveButtonsHtml("cat", c.category, ci, DATA.length, ci) + '</summary>' +
       '<div data-ci="' + ci + '">' +
       '<span class="s-label">Category name</span>' +
       '<div class="s-row"><input class="s-input s-cat-name" type="text" value="' + esc(c.category) + '" aria-label="Category name">' +
@@ -2077,9 +2125,10 @@ function renderSettings(){
       '<button type="button" class="s-btn" data-action="add-prod">Add product</button></div>';
 
     c.products.forEach(function(p, pi){
-      html += '<details class="s-prod" data-open-key="prod-' + ci + '-' + pi + '">' +
-        '<summary><span>' + esc(p.name) + '</span><span class="s-count">' +
-          p.variants.length + (p.variants.length === 1 ? " size" : " sizes") + '</span></summary>' +
+      html += '<details class="s-prod" data-open-key="' + esc(prodOpenKey(c, p)) + '">' +
+        '<summary><span class="s-summary-name">' + esc(p.name) + '</span><span class="s-count">' +
+          p.variants.length + (p.variants.length === 1 ? " size" : " sizes") + '</span>' +
+          moveButtonsHtml("prod", p.name, pi, c.products.length, ci, pi) + '</summary>' +
         '<div data-ci="' + ci + '" data-pi="' + pi + '">' +
         '<span class="s-label">Product name</span>' +
         '<input class="s-input s-prod-name" type="text" value="' + esc(p.name) + '" aria-label="Product name" style="width:100%">' +
@@ -2094,6 +2143,7 @@ function renderSettings(){
         html += '<div class="s-var-row" data-vi="' + vi + '">' +
           '<input class="s-input s-var-label" type="text" value="' + esc(x.label) + '" aria-label="Size or variant">' +
           '<span class="s-price-wrap">£<input class="s-input s-var-price" type="number" min="0" step="0.01" inputmode="decimal" value="' + x.price + '" aria-label="Price in pounds"></span>' +
+          moveButtonsHtml("var", x.label, vi, p.variants.length, ci, pi, vi) +
           '<button type="button" class="s-btn" data-action="save-var">Save</button>' +
           '<button type="button" class="s-btn s-btn-danger" data-action="del-var" aria-label="Delete ' + esc(x.label) + '">Delete</button></div>';
       });
@@ -2178,15 +2228,13 @@ el("settings-body").addEventListener("change", function(e){
       if (previous) categoryPictures[cat.id] = previous;
       else delete categoryPictures[cat.id];
       renderSettings();
-      var d0 = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
-      if (d0) d0.open = true;
+      openSettingsDetails(catOpenKey(cat));
       setSettingsMsg("The picture could not be saved — storage on this device may be full. Remove a picture or export a backup, then try again.", true);
       return;
     }
     updatePrice();
     renderSettings();
-    var d = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
-    if (d) d.open = true;
+    openSettingsDetails(catOpenKey(cat));
     setSettingsMsg("Picture saved for \u201c" + cat.category + "\u201d on this device." +
       (showPictures ? "" : " Turn Show pictures on above to display it.") +
       (okData ? "" : " (Prices could not be re-saved — storage may be full.)"), !okData);
@@ -2213,16 +2261,68 @@ el("settings-body").addEventListener("click", function(e){
   if (!btn) return;
   var action = btn.getAttribute("data-action");
   var catBox = btn.closest("[data-ci]");
-  var ci = catBox ? +catBox.getAttribute("data-ci") : -1;
-  var pi = catBox && catBox.getAttribute("data-pi") !== null ? +catBox.getAttribute("data-pi") : -1;
+  var ci = btn.getAttribute("data-ci") !== null ? +btn.getAttribute("data-ci")
+    : (catBox ? +catBox.getAttribute("data-ci") : -1);
+  var pi = btn.getAttribute("data-pi") !== null ? +btn.getAttribute("data-pi")
+    : (catBox && catBox.getAttribute("data-pi") !== null ? +catBox.getAttribute("data-pi") : -1);
   var cat = ci >= 0 ? DATA[ci] : null;
   var prod = cat && pi >= 0 ? cat.products[pi] : null;
 
-  if (action === "add-cat"){
+  if (action.indexOf("move-") === 0){
+    /* Reorder: swap with the neighbour, save immediately (order is local
+       data, kept across updates), and keep the lookup selection pointing
+       at the same item. preventDefault stops the summary toggling. */
+    e.preventDefault();
+    var parts = action.split("-"); /* move-<cat|prod|var>-<up|down> */
+    var kind = parts[1];
+    var dir = parts[2] === "up" ? -1 : 1;
+    var arr = null, idx = -1, itemLabel = "";
+    if (kind === "cat" && cat){ arr = DATA; idx = ci; itemLabel = cat.category; }
+    else if (kind === "prod" && prod){ arr = cat.products; idx = pi; itemLabel = prod.name; }
+    else if (kind === "var" && prod && btn.getAttribute("data-vi") !== null){
+      idx = +btn.getAttribute("data-vi");
+      if (prod.variants[idx]){ arr = prod.variants; itemLabel = prod.variants[idx].label; }
+    }
+    if (!arr || idx < 0) return;
+    var other = idx + dir;
+    if (other < 0 || other >= arr.length) return;
+    var tmp = arr[idx]; arr[idx] = arr[other]; arr[other] = tmp;
+    /* Keep the drop-down selection on the same category/product/size. */
+    if (kind === "cat" && selCat.value !== "" &&
+        (+selCat.value === idx || +selCat.value === other)){
+      selCat.value = String(+selCat.value === idx ? other : idx);
+    } else if (kind === "prod" && selCat.value !== "" && +selCat.value === ci &&
+        selProd.value !== "" && (+selProd.value === idx || +selProd.value === other)){
+      selProd.value = String(+selProd.value === idx ? other : idx);
+    } else if (kind === "var" && selCat.value !== "" && +selCat.value === ci &&
+        selProd.value !== "" && +selProd.value === pi &&
+        selVar.value !== "" && (+selVar.value === idx || +selVar.value === other)){
+      selVar.value = String(+selVar.value === idx ? other : idx);
+    }
+    afterDataChange("\u201c" + itemLabel + "\u201d moved " + (dir < 0 ? "up" : "down") +
+      " \u2014 order saved on this device.");
+    /* Refocus the moved item's button so repeated taps/keys keep moving it
+       (the opposite button if it has reached the end of the list). */
+    var newCi = kind === "cat" ? other : ci;
+    var newPi = kind === "prod" ? other : pi;
+    var newVi = kind === "var" ? other : null;
+    var focusBtn = null, fallbackBtn = null;
+    document.querySelectorAll("#settings-body button[data-action]").forEach(function(b){
+      var a = b.getAttribute("data-action");
+      if (a !== action && a !== "move-" + kind + "-" + (dir < 0 ? "down" : "up")) return;
+      if (+b.getAttribute("data-ci") !== newCi) return;
+      if (kind !== "cat" && +b.getAttribute("data-pi") !== newPi) return;
+      if (kind === "var" && +b.getAttribute("data-vi") !== newVi) return;
+      if (a === action) focusBtn = b; else fallbackBtn = b;
+    });
+    var target = (focusBtn && !focusBtn.disabled) ? focusBtn : fallbackBtn;
+    if (target) target.focus();
+  }
+  else if (action === "add-cat"){
     var name = el("new-cat-name").value.trim();
     if (!name){ setSettingsMsg("Type a name for the new category first.", true); return; }
     DATA.push({ id: newCategoryId(name), category: name, products: [] });
-    afterDataChange("Category “" + name + "” added and saved on this device.", true, "cat-" + (DATA.length - 1));
+    afterDataChange("Category “" + name + "” added and saved on this device.", true, catOpenKey(DATA[DATA.length - 1]));
   }
   else if (action === "rename-cat" && cat){
     var newName = catBox.querySelector(".s-cat-name").value.trim();
@@ -2253,8 +2353,7 @@ el("settings-body").addEventListener("click", function(e){
         var ok = savePictures();
         updatePrice();
         renderSettings();
-        var d = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
-        if (d) d.open = true;
+        openSettingsDetails(catOpenKey(cat));
         setSettingsMsg(ok ? "Picture removed for \u201c" + cat.category + "\u201d."
           : "Picture removed on screen, but saving failed — storage may be full or blocked.", !ok);
       });
@@ -2264,7 +2363,7 @@ el("settings-body").addEventListener("click", function(e){
     if (!prodName){ setSettingsMsg("Type a name for the new product or package first.", true); return; }
     cat.products.push({ name: prodName, note: "", variants: [] });
     afterDataChange("“" + prodName + "” added — now add its sizes and prices below.", true,
-      "prod-" + ci + "-" + (cat.products.length - 1));
+      prodOpenKey(cat, cat.products[cat.products.length - 1]));
   }
   else if (action === "save-prod" && prod){
     var pName = catBox.querySelector(".s-prod-name").value.trim();

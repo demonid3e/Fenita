@@ -1,6 +1,6 @@
 // Fenita Print Prices service worker — offline support + update checks.
 // Bump CACHE_VERSION with every app release so clients pick up the new version.
-const CACHE_VERSION = 'v1.5';
+const CACHE_VERSION = 'v1.6';
 const CACHE_NAME = 'fenita-print-prices-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
