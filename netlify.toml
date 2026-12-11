@@ -1,0 +1,26 @@
+# Netlify config for the Fenita repo.
+# The Print Prices app lives in the print-prices folder — publish that,
+# not the repo root (the root only has a README, which is why the site
+# did not work before).
+[build]
+  command = "node print-prices/generate-icons.js"
+  publish = "print-prices"
+
+# The service worker and manifest must never be cached by the CDN/browser,
+# otherwise update checks and installs break.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

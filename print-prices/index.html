@@ -4,7 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#F8F4EC" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Fenita Prices" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <title>Print Prices · Fenita Photography Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,6 +311,25 @@
     bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted);
     background:rgba(248,244,236,.9);border:1px solid var(--line);border-radius:999px;padding:2px 11px}
+  .install-btn{left:18px;right:auto;background:var(--accent);color:#fff;border:0}
+  .install-btn:hover{background:var(--accent-hover)}
+  .install-btn[hidden]{display:none}
+  .update-banner{position:fixed;left:50%;transform:translateX(-50%);z-index:45;
+    width:calc(100% - 28px);max-width:540px;
+    bottom:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 16px 44px rgba(46,44,42,.14);padding:10px 10px 10px 24px}
+  .update-banner[hidden]{display:none}
+  .update-banner-text{flex:1;min-width:0;font-style:italic;font-size:1.05rem}
+  .update-btn{flex:none;min-height:46px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;
+    background:var(--accent);color:#fff;font-weight:600;font-size:1.02rem;transition:background .2s ease}
+  .update-btn:hover:not(:disabled){background:var(--accent-hover)}
+  .update-btn:disabled{opacity:.55;cursor:default}
+  .update-dismiss{flex:none;width:42px;height:42px;min-height:42px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+    font-size:1.15rem;line-height:1;cursor:pointer}
+  .update-dismiss:hover{color:var(--ink);border-color:#D8CDB8}
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(46,44,42,.45);
     display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
   .overlay[hidden]{display:none}
@@ -365,7 +391,10 @@
 
   @media(max-width:560px){
     .wrap{padding:32px 14px 42px}
-    .settings-btn{top:12px;right:12px;padding:0 16px}
+    .settings-btn{top:12px;right:12px;padding:0 16px;font-size:.95rem}
+    .install-btn{left:12px;right:auto;padding:0 14px}
+    .update-banner{padding-left:18px;gap:9px}
+    .update-btn{padding:0 18px}
     .settings-panel{border-radius:30px;padding:24px 18px}
     .card{border-radius:40px;padding:28px 22px}
     .price-panel{border-radius:34px;padding:28px 20px}
@@ -378,6 +407,7 @@
 </head>
 <body>
 <main class="wrap">
+  <button type="button" class="settings-btn install-btn" id="install-btn" hidden>Install app</button>
   <button type="button" class="settings-btn" id="settings-btn" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Settings</button>
   <header>
     <div class="wordmark">Fenita</div>
@@ -510,7 +540,13 @@
   <footer>© 2026 Fenita Photography Studio</footer>
 </main>
 
-<div class="version-label" aria-label="App version 1.2">v1.2</div>
+<div class="version-label" aria-label="App version 1.3">v1.3</div>
+
+<div class="update-banner" id="update-banner" hidden role="status">
+  <span class="update-banner-text">A new version is available</span>
+  <button type="button" class="update-btn" id="update-btn">Update</button>
+  <button type="button" class="update-dismiss" id="update-dismiss" aria-label="Dismiss update notice">&times;</button>
+</div>
 
 <div class="overlay" id="settings-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-h">
   <div class="settings-panel">
@@ -523,7 +559,7 @@
     <div id="settings-body"></div>
     <div class="s-backup">
       <h3>Backup &amp; reset</h3>
-      <p>Export saves your current price list as a file. Import restores one — including into the future offline version.</p>
+      <p>Export saves your current price list as a file. Import restores one — including into the installed offline app.</p>
       <div class="s-row">
         <button type="button" class="s-btn" id="export-btn">Export backup</button>
         <label class="s-file-label" for="import-file">Import backup</label>
@@ -549,7 +585,7 @@
 <script>
 "use strict";
 /* Fenita Photography Studio — DEFAULT Portrait price list (seed data).
-   Prices in £, sizes in inches, minimum order £50. App version 1.2 (search across all categories).
+   Prices in £, sizes in inches, minimum order £50. App version 1.3 (installable PWA: offline via service worker, update checks).
    Settings edits are saved to localStorage on this device only
    (key fenita-print-prices-v1) and can be exported/imported as JSON.
    Pictures: when supplier photos arrive, save each file under assets/ and
@@ -622,7 +658,7 @@ var SEED_DATA = [
    every Settings change is saved to localStorage on this device only.
    Corrupted or invalid saved data falls back to the seed. */
 var STORAGE_KEY = "fenita-print-prices-v1";
-var APP_VERSION = "1.2";
+var APP_VERSION = "1.3";
 
 function cloneData(d){ return JSON.parse(JSON.stringify(d)); }
 
@@ -1492,6 +1528,102 @@ refreshLookup(false);
 renderList();
 renderHistory();
 renderSearch();
+
+/* ---------- PWA: install prompt + service worker updates ----------
+   On Netlify this page sits alongside manifest.webmanifest, sw.js and
+   icons/, which makes it installable in Chrome and usable offline.
+   Everywhere else (e.g. inside Muse, where those files do not exist)
+   all of this fails silently and the app works exactly as before. */
+var deferredInstallPrompt = null;
+function isInstalledApp(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+}
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!isInstalledApp()) el("install-btn").hidden = false;
+});
+el("install-btn").addEventListener("click", function(){
+  if (!deferredInstallPrompt){ el("install-btn").hidden = true; return; }
+  var promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  try {
+    var shown = promptEvent.prompt();
+    var finish = function(){ el("install-btn").hidden = true; };
+    if (promptEvent.userChoice && promptEvent.userChoice.then){
+      promptEvent.userChoice.then(finish, finish);
+    } else if (shown && shown.then){
+      shown.then(finish, finish);
+    } else finish();
+  } catch (err) { el("install-btn").hidden = true; }
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstallPrompt = null;
+  el("install-btn").hidden = true;
+});
+
+(function registerServiceWorker(){
+  if (!("serviceWorker" in navigator)) return;
+  var waitingWorker = null;
+  var updateRequested = false;
+  var reloading = false;
+
+  function showUpdateBanner(worker){
+    if (!worker) return;
+    waitingWorker = worker;
+    el("update-btn").disabled = false;
+    el("update-btn").textContent = "Update";
+    el("update-banner").hidden = false;
+  }
+
+  el("update-dismiss").addEventListener("click", function(){
+    el("update-banner").hidden = true;
+  });
+  el("update-btn").addEventListener("click", function(){
+    if (!waitingWorker){ el("update-banner").hidden = true; return; }
+    updateRequested = true;
+    el("update-btn").disabled = true;
+    el("update-btn").textContent = "Updating\u2026";
+    try { waitingWorker.postMessage({ type: "SKIP_WAITING" }); }
+    catch (err) { updateRequested = false; el("update-banner").hidden = true; }
+  });
+  /* Reload once, and only after the user tapped Update — never on the
+     first install, when the worker first takes control. */
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (!updateRequested || reloading) return;
+    reloading = true;
+    window.location.reload();
+  });
+
+  try {
+    navigator.serviceWorker.register("sw.js").then(function(registration){
+      function checkForUpdate(){
+        try {
+          var p = registration.update();
+          if (p && p.catch) p.catch(function(){});
+        } catch (err) { /* offline or unsupported: stay silent */ }
+      }
+      if (registration.waiting && navigator.serviceWorker.controller){
+        showUpdateBanner(registration.waiting);
+      }
+      registration.addEventListener("updatefound", function(){
+        var newWorker = registration.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener("statechange", function(){
+          if (newWorker.state === "installed" && navigator.serviceWorker.controller){
+            showUpdateBanner(registration.waiting || newWorker);
+          }
+        });
+      });
+      checkForUpdate();
+      setInterval(checkForUpdate, 60 * 60 * 1000);
+      document.addEventListener("visibilitychange", function(){
+        if (document.visibilityState === "visible") checkForUpdate();
+      });
+    }).catch(function(){ /* no sw.js here (e.g. inside Muse): run as a plain page */ });
+  } catch (err) { /* service workers blocked: run as a plain page */ }
+})();
 </script>
 </body>
 </html>
