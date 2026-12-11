@@ -105,6 +105,7 @@
     border-radius:999px 999px 28px 28px;
     background:var(--surface);border:1px dashed #D9CFBB}
   .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pic[hidden]{display:none}
   .pic-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:8px;color:var(--panel-muted);text-align:center;padding:16px 12px}
   .pic-placeholder .initials{font-family:var(--serif-display);font-size:2.5rem;font-weight:500;
@@ -376,6 +377,32 @@
   .s-price-wrap{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-weight:600}
   .s-price-wrap .s-input{flex:none;width:96px;padding:10px 14px}
   .s-var-row .s-btn{min-height:44px;padding:0 18px}
+  .s-pictures{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    padding:18px 20px 8px;margin:18px 0 6px}
+  .s-pictures h3{font-family:var(--serif-display);font-weight:500;font-size:1.6rem;margin:0}
+  .s-pictures>p{color:var(--muted);font-style:italic;margin:2px 0 8px}
+  .switch-row{display:flex;align-items:center;gap:16px;padding:12px 0 16px}
+  .switch-text{flex:1;min-width:0}
+  .switch-name{font-weight:600;font-size:1.13rem;line-height:1.35}
+  .switch-desc{color:var(--muted);font-size:1rem;line-height:1.45}
+  .switch{flex:none;width:68px;height:40px;min-height:40px;border-radius:999px;cursor:pointer;
+    border:1px solid #CFC4AE;background:var(--accent-soft);position:relative;padding:0;
+    transition:background .2s ease,border-color .2s ease}
+  .switch .knob{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(46,44,42,.12);
+    transition:left .2s ease}
+  .switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+  .switch[aria-checked="true"] .knob{left:32px}
+  .switch-state{flex:none;font-weight:600;min-width:34px}
+  .pic-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0 4px}
+  .pic-thumb{flex:none;width:64px;height:80px;overflow:hidden;position:relative;
+    border-radius:999px 999px 16px 16px;background:var(--panel);border:1px dashed #D9CFBB}
+  .pic-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pic-thumb-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;padding:8px;line-height:1.4}
+  .pic-row-main{flex:1 1 200px;min-width:0}
+  .pic-row-status{color:var(--muted);font-style:italic;margin:0 0 8px}
   .s-backup{border-top:1px solid var(--line);margin-top:26px;padding-top:8px}
   .s-backup h3{font-family:var(--serif-display);font-weight:500;font-size:1.6rem;margin:14px 0 2px}
   .s-backup p{color:var(--muted);font-style:italic;margin:0 0 6px}
@@ -564,7 +591,7 @@
   <footer>© 2026 Fenita Photography Studio</footer>
 </main>
 
-<div class="version-label" aria-label="App version 1.4">v1.4</div>
+<div class="version-label" aria-label="App version 1.5">v1.5</div>
 
 <div class="update-banner" id="update-banner" hidden role="status">
   <span class="update-banner-text">A new version is available</span>
@@ -581,14 +608,14 @@
         <button type="button" class="s-btn s-btn-outline" id="settings-close">Close</button>
       </div>
     </div>
-    <p class="settings-intro">Edit categories, products, packages and sizes. Changes save on this phone/computer and are kept when the app updates. Use Export backup below to carry them to another device.</p>
+    <p class="settings-intro">Edit categories, products, packages, sizes and category pictures. Changes save on this phone/computer and are kept when the app updates. Use Export backup below to carry them to another device.</p>
     <p id="settings-msg" aria-live="polite"></p>
     <div id="settings-body"></div>
     <div class="s-backup">
       <h3>Your data</h3>
       <div id="your-data"></div>
       <h3>Backup &amp; reset</h3>
-      <p>Export saves your prices and saved orders in one backup file. Import restores a backup — new files and older prices-only files — and backs up your current data first. Reset only restores the original prices; your saved orders are kept, and a safety backup is made first.</p>
+      <p>Export saves your prices, saved orders, category pictures and the Show pictures setting in one backup file. Import restores a backup — new files and older prices-only files (older files keep your current pictures) — and backs up your current data first. Reset only restores the original prices; your saved orders are kept, and a safety backup is made first.</p>
       <div class="s-row">
         <button type="button" class="s-btn" id="export-btn">Export backup</button>
         <label class="s-file-label" for="import-file">Import backup</label>
@@ -664,19 +691,33 @@
             <li><strong>Add a product or package</strong> inside any category. Open a product to change its name and its note / package contents.</li>
             <li><strong>Add extra sizes / variants</strong> to a product, change any size name or price, or delete a size.</li>
           </ul>
-          <p>Every change saves straight away on this phone/computer. Deleting anything asks you to confirm first.</p>
+          <p>Every change saves straight away on this phone/computer. Deleting anything asks you to confirm first. Category pictures are covered in “Category pictures” below.</p>
           <p><strong>Reset to original price list</strong> puts the starting prices back. It asks first, makes an automatic backup of your current data before resetting, and does not delete your saved orders.</p>
+        </div>
+      </details>
+
+      <details class="help-topic">
+        <summary><span>Category pictures</span></summary>
+        <div class="help-body">
+          <p>Each category can have one reference picture. Pictures are <strong>off by default</strong> to save screen space — turn them on only when you are ready to use them.</p>
+          <ul>
+            <li><strong>Show pictures</strong> (at the top of Settings): tap the switch to turn pictures on or off. <strong>Off</strong> hides the picture frame completely, so the price card is compact. <strong>On</strong> shows the selected product’s category picture in the arch-shaped frame; if that category has no picture yet, a “Picture to follow” placeholder shows instead. Your choice is remembered on this device.</li>
+            <li><strong>Upload a picture:</strong> in Settings, open a category and tap <strong>Upload picture</strong>, then choose a photo from this phone/computer. The picture is shrunk automatically before saving, so it does not fill up storage. You can upload pictures while Show pictures is off — they will appear when you turn it on.</li>
+            <li><strong>Replace or remove:</strong> open the category in Settings and tap <strong>Replace picture</strong> to choose a different photo, or <strong>Remove picture</strong> to delete it (it asks you to confirm first). Deleting a category also deletes its picture. Renaming a category keeps its picture.</li>
+          </ul>
+          <p>Pictures are stored <strong>on this phone/computer only</strong>, like your prices, and are <strong>kept when the app updates</strong> — an update never overwrites them. They are included in the <strong>Export backup</strong> file, so export a backup to move them to another device or keep a safe copy. Automatic backups do not include pictures (to save storage), and restoring one keeps your current pictures.</p>
+          <p><strong>Warning:</strong> clearing the browser’s site data, or uninstalling the app, deletes the pictures stored on that device. Export a backup file first if you want to keep them.</p>
         </div>
       </details>
 
       <details class="help-topic" open>
         <summary><span>Your data and app updates</span></summary>
         <div class="help-body">
-          <p>Your prices, added categories, products, packages and sizes, and your saved orders are stored <strong>on this phone/computer only</strong>, in the browser’s local storage. They are kept separate from the app itself.</p>
+          <p>Your prices, added categories, products, packages and sizes, category pictures, the Show pictures setting, and your saved orders are stored <strong>on this phone/computer only</strong>, in the browser’s local storage. They are kept separate from the app itself.</p>
           <ul>
             <li><strong>App updates never overwrite your data.</strong> An update replaces the app, not your prices or orders. The original price list is only used the very first time the app runs, or if you choose Reset.</li>
-            <li><strong>Automatic backups:</strong> the app keeps the last 3 automatic backups of your prices and orders. One is made before an update changes how data is stored, and before any import, restore or reset. You can see them in Settings under <strong>Your data</strong> and tap <strong>Restore</strong> to go back — your current data is backed up first, so restoring is safe too.</li>
-            <li><strong>Export / Import:</strong> Export saves your prices and saved orders in one backup file. Keep it somewhere safe, or use it to move your data to another phone or computer: open the app there and Import the file. Older prices-only backup files still work.</li>
+            <li><strong>Automatic backups:</strong> the app keeps the last 3 automatic backups of your prices and orders. They do not include category pictures, and restoring one keeps your current pictures. One is made before an update changes how data is stored, and before any import, restore or reset. You can see them in Settings under <strong>Your data</strong> and tap <strong>Restore</strong> to go back — your current data is backed up first, so restoring is safe too.</li>
+            <li><strong>Export / Import:</strong> Export saves your prices, saved orders, category pictures and the Show pictures setting in one backup file. Importing an older backup file without pictures keeps your current pictures. Keep it somewhere safe, or use it to move your data to another phone or computer: open the app there and Import the file. Older prices-only backup files still work.</li>
             <li><strong>Draft orders are kept:</strong> if you close the app, or tap Update, in the middle of building an order, your list and client name are still there when you come back.</li>
             <li><strong>Data does not sync</strong> between phone and computer. Each device has its own copy — use Export and Import to move data between them.</li>
           </ul>
@@ -696,8 +737,8 @@
       <details class="help-topic">
         <summary><span>Version number and pictures</span></summary>
         <div class="help-body">
-          <p>The small label at the bottom-left (for example <strong>v1.4</strong>) is the app version. It goes up with every update, so you can check you are on the latest version. If something goes wrong, quote the version number when you report the problem.</p>
-          <p>The arch-shaped “Picture to follow” box in the price lookup is a placeholder. Reference pictures for each product will be added later — prices and orders work the same without them.</p>
+          <p>The small label at the bottom-left (for example <strong>v1.5</strong>) is the app version. It goes up with every update, so you can check you are on the latest version. If something goes wrong, quote the version number when you report the problem.</p>
+          <p>Category pictures are off by default to save screen space. See “Category pictures” above for uploading a picture for each category and turning pictures on.</p>
         </div>
       </details>
     </div>
@@ -717,13 +758,13 @@
 <script>
 "use strict";
 /* Fenita Photography Studio — DEFAULT Portrait price list (seed data).
-   Prices in £, sizes in inches, minimum order £50. App version 1.4 (installable PWA: offline via service worker, update checks; local data kept across updates, with automatic backups and a Help section in Settings).
-   Settings edits, saved orders and the draft order are saved to
-   localStorage on this device only and survive app updates; see the
-   "Local data" section below. Export/import moves them as JSON.
-   Pictures: when supplier photos arrive, save each file under assets/ and
-   add  image: "assets/<file>.jpg"  to that product below (or to a whole
-   category as a fallback). Products without an image show a placeholder. */
+   Prices in £, sizes in inches, minimum order £50. App version 1.5 (category
+   pictures uploaded in Settings with a Show pictures on/off switch, off by
+   default; installable PWA: offline via service worker, update checks; local
+   data kept across updates, with automatic backups and Help in Settings).
+   Settings edits, saved orders, the draft order and category pictures are
+   saved to localStorage on this device only and survive app updates; see the
+   "Local data" section below. Export/import moves them as JSON. */
 var MIN_ORDER = 50;
 
 function v(label, price){ return { label: label, price: price }; }
@@ -793,6 +834,9 @@ var SEED_DATA = [
      fenita-print-prices-v1   edited categories/products/packages/sizes
      fenita-print-orders-v1   saved orders
      fenita-print-draft-v1    half-built order list + client name
+     fenita-print-category-pictures-v1  uploaded picture per category id
+   The Show pictures on/off setting lives in the meta key (default off).
+   Categories carry a stable id so a picture survives renaming the category.
    An app update replaces the code only — it never replaces, resets or
    merges over saved data. SEED_DATA is used only when no saved price
    list exists (first run). Before any schema migration, import, restore
@@ -803,8 +847,9 @@ var ORDERS_KEY = "fenita-print-orders-v1";
 var DRAFT_KEY = "fenita-print-draft-v1";
 var BACKUPS_KEY = "fenita-print-auto-backups-v1";
 var META_KEY = "fenita-print-meta-v1";
-var SCHEMA_VERSION = 2;
-var APP_VERSION = "1.4";
+var PICTURES_KEY = "fenita-print-category-pictures-v1";
+var SCHEMA_VERSION = 3;
+var APP_VERSION = "1.5";
 var MAX_AUTO_BACKUPS = 3;
 var draftSuppressed = false; /* true right after Clear all / saving an order */
 var pricesDirty = false;     /* a save failed and should be retried */
@@ -816,6 +861,8 @@ function validateData(d){
   if (!Array.isArray(d)) return false;
   return d.every(function(c){
     return c && typeof c.category === "string" && c.category.trim() !== "" &&
+      (c.id === undefined || (typeof c.id === "string" && c.id.trim() !== "")) &&
+      (c.image === undefined || typeof c.image === "string") &&
       Array.isArray(c.products) && c.products.every(function(p){
         return p && typeof p.name === "string" && p.name.trim() !== "" &&
           (p.note === undefined || typeof p.note === "string") &&
@@ -826,6 +873,41 @@ function validateData(d){
           });
       });
   });
+}
+
+function slugifyCategory(name){
+  var slug = String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || "category";
+}
+/* Give every category a stable id (existing ids are kept exactly). Ids
+   derived from the name are deterministic, so data saved by older versions
+   gets the same ids on every load until they are saved. Returns true if
+   any id was added or fixed. */
+function ensureCategoryIds(data){
+  var seen = {}, changed = false;
+  data.forEach(function(c){
+    var id = typeof c.id === "string" ? c.id.trim() : "";
+    if (!id || seen[id]){
+      var base = "cat-" + slugifyCategory(c.category);
+      id = base;
+      var n = 2;
+      while (seen[id]){ id = base + "-" + n; n++; }
+      changed = true;
+    }
+    if (c.id !== id) changed = true;
+    c.id = id;
+    seen[id] = true;
+  });
+  return changed;
+}
+function newCategoryId(name){
+  var taken = {};
+  DATA.forEach(function(c){ taken[c.id] = true; });
+  var base = "cat-" + slugifyCategory(name) + "-" +
+    Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var id = base, n = 2;
+  while (taken[id]){ id = base + "-" + n; n++; }
+  return id;
 }
 
 function normalizeData(d){
@@ -841,6 +923,7 @@ function normalizeData(d){
       });
     });
   });
+  ensureCategoryIds(copy);
   return copy;
 }
 
@@ -971,11 +1054,17 @@ function loadData(){
       var parsed = JSON.parse(raw);
       /* Saved prices are loaded exactly as they were saved. The seed is
          never merged over them, whatever version saved them. */
-      if (validateData(parsed)) return cloneData(parsed);
+      if (validateData(parsed)){
+        var loaded = cloneData(parsed);
+        ensureCategoryIds(loaded);
+        return loaded;
+      }
     } catch (e) { /* corrupted: stash below, then seed */ }
     stashCorruptValue(STORAGE_KEY, raw);
   }
-  return cloneData(SEED_DATA);
+  var seed = cloneData(SEED_DATA);
+  ensureCategoryIds(seed);
+  return seed;
 }
 
 function loadOrders(){
@@ -1019,6 +1108,73 @@ function loadBackups(){
     stashCorruptValue(BACKUPS_KEY, raw);
   }
   return [];
+}
+
+/* Category pictures: one uploaded image (data URL, downscaled before
+   saving) per category id, under their own key so automatic backups of
+   prices + orders stay small and restoring one never touches pictures. */
+function validatePictures(d){
+  if (!d || typeof d !== "object" || Array.isArray(d)) return false;
+  return Object.keys(d).every(function(k){
+    return typeof d[k] === "string" &&
+      /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(d[k]);
+  });
+}
+function loadPictures(){
+  var raw = storageGet(PICTURES_KEY);
+  if (raw){
+    try {
+      var parsed = JSON.parse(raw);
+      if (validatePictures(parsed)) return parsed;
+    } catch (e) { /* corrupted: stash below, then start with none */ }
+    stashCorruptValue(PICTURES_KEY, raw);
+  }
+  return {};
+}
+var categoryPictures = loadPictures();
+/* Show pictures: off unless the user has turned it on (default off, so
+   updating users get the compact price card and save screen space). */
+var showPictures = meta.showPictures === true;
+
+function savePictures(){
+  var ok = storageSet(PICTURES_KEY, JSON.stringify(categoryPictures));
+  if (ok){ touchSaved("pictures"); hideStorageWarning(); }
+  else showStorageWarning("The category picture could not be saved on this device — storage may be full or blocked. Export a backup from Settings to keep a copy.");
+  return ok;
+}
+function pictureCount(){
+  var n = 0;
+  DATA.forEach(function(c){ if (categoryPictures[c.id]) n++; });
+  return n;
+}
+/* Map of category name -> picture, used to keep pictures attached when
+   prices are replaced by a backup/reset whose category ids differ. */
+function picturesByCategoryName(){
+  var byName = {};
+  DATA.forEach(function(c){
+    if (categoryPictures[c.id]) byName[c.category] = categoryPictures[c.id];
+  });
+  return byName;
+}
+function reattachPicturesByName(byName){
+  var changed = false;
+  DATA.forEach(function(c){
+    if (!categoryPictures[c.id] && byName[c.category]){
+      categoryPictures[c.id] = byName[c.category];
+      changed = true;
+    }
+  });
+  if (changed) savePictures();
+}
+
+/* Exact replacement from an imported backup that carries pictures:
+   only the backup's pictures, attached to the imported categories. */
+function replacePicturesFromBackup(pictures){
+  categoryPictures = {};
+  DATA.forEach(function(c){
+    if (pictures[c.id]) categoryPictures[c.id] = pictures[c.id];
+  });
+  return savePictures();
 }
 
 var DATA = loadData();
@@ -1131,6 +1287,9 @@ function countsText(counts){
       orders: cloneData(orders),
       draft: storedDraft ? cloneData(storedDraft) : null
     });
+    /* v1.5: categories gained stable ids for pictures. Prices, products
+       and orders are written back exactly as loaded, ids aside. */
+    if (hadSavedPrices) saveData();
     saveOrders(true);
   }
   saveMeta({ schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION });
@@ -1244,9 +1403,14 @@ function updatePrice(){
   var preview = el("line-preview");
   if (p){
     var pic = el("pic");
-    var imgSrc = p.image || c.image || "";
-    if (imgSrc){
-      pic.innerHTML = '<img src="' + esc(imgSrc) + '" alt="">';
+    /* Show pictures off: hide the frame entirely (no empty gap), so the
+       price card stays compact. On: the category's uploaded picture. */
+    pic.hidden = !showPictures;
+    var imgSrc = showPictures ? (categoryPictures[c.id] || p.image || c.image || "") : "";
+    if (!showPictures){
+      pic.innerHTML = "";
+    } else if (imgSrc){
+      pic.innerHTML = '<img src="' + esc(imgSrc) + '" alt="' + esc(c.category) + ' picture">';
     } else {
       var words = p.name.replace(/[~—()]/g, " ").split(/\s+/).filter(Boolean);
       var initials = words.slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
@@ -1778,8 +1942,11 @@ function renderYourData(){
   if (!box) return;
   var counts = dataCounts(DATA, orders);
   var draft = currentDraftSnapshot();
-  var html = '<p class="your-data-counts">' + esc(countsText(counts)) + '</p>' +
-    '<p>Saved on this phone/computer only. App updates keep this data — updating never replaces your prices or orders.' +
+  var pics = pictureCount();
+  var html = '<p class="your-data-counts">' + esc(countsText(counts)) +
+    ' · ' + pics + (pics === 1 ? ' category picture' : ' category pictures') +
+    ' · pictures ' + (showPictures ? 'shown' : 'hidden') + '</p>' +
+    '<p>Saved on this phone/computer only. App updates keep this data — updating never replaces your prices, orders or category pictures. Automatic backups do not include pictures, and restoring one keeps your current pictures.' +
     (draft && draft.items.length
       ? ' A draft order with ' + draft.items.length + (draft.items.length === 1 ? ' item' : ' items') + ' is also kept.'
       : '') + '</p>' +
@@ -1802,9 +1969,22 @@ function renderYourData(){
 
 /* Replace prices + orders + draft together (import / backup restore),
    saving each part and refreshing every view. */
-function applyFullData(prices, ords, draft, message){
+function applyFullData(prices, ords, draft, message, pictures, picturesSetting){
+  var picturesBefore = picturesByCategoryName();
   DATA = normalizeData(prices);
   orders = normalizeOrders(ords);
+  var okPictures = true;
+  if (pictures !== undefined && pictures !== null){
+    okPictures = replacePicturesFromBackup(pictures);
+  } else {
+    /* No pictures in this backup (e.g. automatic or older file): keep the
+       current pictures, reattaching by category name if ids differ. */
+    reattachPicturesByName(picturesBefore);
+  }
+  if (typeof picturesSetting === "boolean"){
+    showPictures = picturesSetting;
+    saveMeta({ showPictures: showPictures });
+  }
   var okPrices = saveData();
   var okOrders = saveOrders();
   applyDraft(draft);
@@ -1815,7 +1995,7 @@ function applyFullData(prices, ords, draft, message){
   renderList();
   renderHistory();
   renderSettings();
-  var ok = okPrices && okOrders && okDraft;
+  var ok = okPrices && okOrders && okDraft && okPictures;
   setSettingsMsg(ok ? message
     : "Restored on screen, but saving on this device failed — storage may be full or blocked. Export a backup now.",
     !ok);
@@ -1851,7 +2031,16 @@ function renderSettings(){
     if (d.open) openKeys[d.getAttribute("data-open-key")] = true;
   });
 
-  var html = '<div class="s-add-cat"><span class="s-label">New category</span>' +
+  var html = '<div class="s-pictures"><h3>Category pictures</h3>' +
+    '<p>Upload a reference picture for each category below. Pictures are stored on this device and kept when the app updates.</p>' +
+    '<div class="switch-row"><div class="switch-text">' +
+    '<div class="switch-name" id="show-pictures-name">Show pictures</div>' +
+    '<div class="switch-desc">Off hides the picture frame to save screen space. On shows the category picture in the price lookup.</div></div>' +
+    '<span class="switch-state" aria-hidden="true">' + (showPictures ? "On" : "Off") + '</span>' +
+    '<button type="button" class="switch" id="show-pictures-switch" role="switch" ' +
+      'aria-checked="' + (showPictures ? "true" : "false") + '" aria-label="Show pictures">' +
+      '<span class="knob" aria-hidden="true"></span></button></div></div>' +
+    '<div class="s-add-cat"><span class="s-label">New category</span>' +
     '<div class="s-row"><input class="s-input" id="new-cat-name" type="text" placeholder="e.g. Gifts" aria-label="New category name">' +
     '<button type="button" class="s-btn" data-action="add-cat">Add category</button></div></div>';
 
@@ -1864,6 +2053,25 @@ function renderSettings(){
       '<div class="s-row"><input class="s-input s-cat-name" type="text" value="' + esc(c.category) + '" aria-label="Category name">' +
       '<button type="button" class="s-btn" data-action="rename-cat">Save name</button>' +
       '<button type="button" class="s-btn s-btn-danger" data-action="del-cat">Delete category</button></div>' +
+      '<span class="s-label">Category picture</span>' +
+      '<div class="pic-row">' +
+        '<div class="pic-thumb" aria-hidden="true">' +
+          (categoryPictures[c.id]
+            ? '<img src="' + esc(categoryPictures[c.id]) + '" alt="">'
+            : '<span class="pic-thumb-empty">No picture</span>') +
+        '</div>' +
+        '<div class="pic-row-main">' +
+          '<p class="pic-row-status">' + (categoryPictures[c.id]
+            ? 'Picture saved on this device.' + (showPictures ? '' : ' Turn Show pictures on above to display it.')
+            : 'No picture yet for this category.') + '</p>' +
+          '<div class="s-row" style="margin:0">' +
+          '<button type="button" class="s-btn" data-action="upload-pic">' +
+            (categoryPictures[c.id] ? 'Replace picture' : 'Upload picture') + '</button>' +
+          (categoryPictures[c.id]
+            ? '<button type="button" class="s-btn s-btn-danger" data-action="remove-pic">Remove picture</button>'
+            : '') +
+          '<input type="file" class="sr-only s-pic-file" accept="image/*" tabindex="-1" aria-hidden="true">' +
+          '</div></div></div>' +
       '<span class="s-label">Add a product or package</span>' +
       '<div class="s-row"><input class="s-input s-new-prod" type="text" placeholder="New product / package name" aria-label="New product name">' +
       '<button type="button" class="s-btn" data-action="add-prod">Add product</button></div>';
@@ -1908,7 +2116,99 @@ function renderSettings(){
   renderYourData();
 }
 
+/* Downscale an uploaded picture in the browser before saving (max 900px,
+   JPEG) so a few category pictures cannot fill local storage. */
+function processPictureFile(file, onDone, onError){
+  if (!file || !file.type || file.type.indexOf("image/") !== 0){
+    onError("That file is not a picture. Choose an image file (for example a JPG or PNG photo).");
+    return;
+  }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    try {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) throw new Error("empty image");
+      var attempts = [ { max: 900, quality: 0.82 }, { max: 700, quality: 0.75 },
+                       { max: 520, quality: 0.68 } ];
+      var dataUrl = null;
+      for (var i = 0; i < attempts.length; i++){
+        var scale = Math.min(1, attempts[i].max / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL("image/jpeg", attempts[i].quality);
+        if (dataUrl.length <= 900000) break;
+      }
+      URL.revokeObjectURL(url);
+      onDone(dataUrl);
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      onError("That picture could not be read. Try a different image file (JPG or PNG).");
+    }
+  };
+  img.onerror = function(){
+    URL.revokeObjectURL(url);
+    onError("That picture could not be read. Try a different image file (JPG or PNG).");
+  };
+  img.src = url;
+}
+
+el("settings-body").addEventListener("change", function(e){
+  var input = e.target.closest ? e.target.closest(".s-pic-file") : null;
+  if (!input) return;
+  var catBox = input.closest("[data-ci]");
+  var ci = catBox ? +catBox.getAttribute("data-ci") : -1;
+  var cat = ci >= 0 ? DATA[ci] : null;
+  var file = input.files && input.files[0];
+  input.value = "";
+  if (!cat || !file) return;
+  setSettingsMsg("Preparing picture for \u201c" + cat.category + "\u201d\u2026");
+  processPictureFile(file, function(dataUrl){
+    var previous = categoryPictures[cat.id];
+    categoryPictures[cat.id] = dataUrl;
+    /* Persist the category id with the prices too, so the picture stays
+       attached across reloads and updates. */
+    var okData = saveData();
+    if (!savePictures()){
+      if (previous) categoryPictures[cat.id] = previous;
+      else delete categoryPictures[cat.id];
+      renderSettings();
+      var d0 = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
+      if (d0) d0.open = true;
+      setSettingsMsg("The picture could not be saved — storage on this device may be full. Remove a picture or export a backup, then try again.", true);
+      return;
+    }
+    updatePrice();
+    renderSettings();
+    var d = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
+    if (d) d.open = true;
+    setSettingsMsg("Picture saved for \u201c" + cat.category + "\u201d on this device." +
+      (showPictures ? "" : " Turn Show pictures on above to display it.") +
+      (okData ? "" : " (Prices could not be re-saved — storage may be full.)"), !okData);
+  }, function(message){
+    setSettingsMsg(message, true);
+  });
+});
+
 el("settings-body").addEventListener("click", function(e){
+  var switchBtn = e.target.closest ? e.target.closest("#show-pictures-switch") : null;
+  if (switchBtn){
+    showPictures = !showPictures;
+    saveMeta({ showPictures: showPictures });
+    updatePrice();
+    renderSettings();
+    setSettingsMsg(showPictures
+      ? "Pictures on — category pictures now show in the price lookup."
+      : "Pictures off — the picture frame is hidden to save screen space.");
+    var sw = el("show-pictures-switch");
+    if (sw) sw.focus();
+    return;
+  }
   var btn = e.target.closest("button[data-action]");
   if (!btn) return;
   var action = btn.getAttribute("data-action");
@@ -1921,7 +2221,7 @@ el("settings-body").addEventListener("click", function(e){
   if (action === "add-cat"){
     var name = el("new-cat-name").value.trim();
     if (!name){ setSettingsMsg("Type a name for the new category first.", true); return; }
-    DATA.push({ category: name, products: [] });
+    DATA.push({ id: newCategoryId(name), category: name, products: [] });
     afterDataChange("Category “" + name + "” added and saved on this device.", true, "cat-" + (DATA.length - 1));
   }
   else if (action === "rename-cat" && cat){
@@ -1934,8 +2234,29 @@ el("settings-body").addEventListener("click", function(e){
     askConfirmation("Delete the category “" + cat.category + "” and its " + cat.products.length +
       (cat.products.length === 1 ? " product" : " products") + "? This cannot be undone unless you have an exported backup.",
       "Yes, delete", function(){
-        DATA.splice(ci, 1);
+        var removed = DATA.splice(ci, 1)[0];
+        if (removed && categoryPictures[removed.id]){
+          delete categoryPictures[removed.id];
+          savePictures();
+        }
         afterDataChange("Category deleted and saved on this device.", false);
+      });
+  }
+  else if (action === "upload-pic" && cat){
+    var fileInput = catBox.querySelector(".s-pic-file");
+    if (fileInput) fileInput.click();
+  }
+  else if (action === "remove-pic" && cat){
+    askConfirmation("Remove the picture for \u201c" + cat.category + "\u201d? The category and its prices are kept.",
+      "Yes, remove", function(){
+        delete categoryPictures[cat.id];
+        var ok = savePictures();
+        updatePrice();
+        renderSettings();
+        var d = document.querySelector('#settings-body details[data-open-key="cat-' + ci + '"]');
+        if (d) d.open = true;
+        setSettingsMsg(ok ? "Picture removed for \u201c" + cat.category + "\u201d."
+          : "Picture removed on screen, but saving failed — storage may be full or blocked.", !ok);
       });
   }
   else if (action === "add-prod" && cat){
@@ -1998,7 +2319,9 @@ el("export-btn").addEventListener("click", function(){
                   schemaVersion: SCHEMA_VERSION,
                   exportedAt: new Date().toISOString(),
                   data: DATA, prices: DATA,
-                  orders: orders, draft: currentDraftSnapshot() };
+                  orders: orders, draft: currentDraftSnapshot(),
+                  categoryPictures: categoryPictures,
+                  showPictures: showPictures };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
@@ -2008,7 +2331,9 @@ el("export-btn").addEventListener("click", function(){
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  var pics = pictureCount();
   setSettingsMsg("Backup exported (" + countsText(dataCounts(DATA, orders)) +
+    " · " + pics + (pics === 1 ? " category picture" : " category pictures") +
     ") — keep the file somewhere safe.");
 });
 
@@ -2041,12 +2366,32 @@ el("import-file").addEventListener("change", function(e){
       setSettingsMsg("That backup file has an invalid draft order, so nothing was changed.", true);
       return;
     }
+    /* Category pictures + Show pictures setting (v1.5+ backups). Older
+       files without them keep the current pictures and setting. */
+    var hasPictures = !!(parsed && !Array.isArray(parsed) &&
+      parsed.categoryPictures !== undefined);
+    if (hasPictures && !validatePictures(parsed.categoryPictures)){
+      setSettingsMsg("That backup file has invalid category pictures, so nothing was changed.", true);
+      return;
+    }
+    var importShowPictures = (parsed && !Array.isArray(parsed) &&
+      typeof parsed.showPictures === "boolean") ? parsed.showPictures : undefined;
     var summary = countsText(dataCounts(candidate, hasOrders ? parsed.orders : null));
+    if (hasPictures){
+      var picN = Object.keys(parsed.categoryPictures).length;
+      summary += " · " + picN + (picN === 1 ? " category picture" : " category pictures");
+    }
     askConfirmation(hasOrders
         ? "Replace your current prices and saved orders with this backup (" + summary +
-          ")? Your current data will be backed up first."
+          ")? " + (hasPictures
+            ? "Its category pictures will replace your current pictures. "
+            : "Your current category pictures will be kept. ") +
+          "Your current data will be backed up first."
         : "Replace your current price list with this backup (" + summary +
-          ")? Your saved orders will be kept, and your current data will be backed up first.",
+          ")? Your saved orders will be kept, " + (hasPictures
+            ? "its category pictures will replace your current pictures, "
+            : "your current category pictures will be kept, ") +
+          "and your current data will be backed up first.",
       "Yes, import", function(){
         if (!createAutoBackup("Before importing a backup")){
           setSettingsMsg("Could not create a safety backup on this device, so nothing was changed. Storage may be full or blocked — export a backup first.", true);
@@ -2055,9 +2400,21 @@ el("import-file").addEventListener("change", function(e){
         if (hasOrders){
           applyFullData(candidate, parsed.orders,
             hasDraft ? parsed.draft : currentDraftSnapshot(),
-            "Backup imported and saved on this device: " + summary + ".");
+            "Backup imported and saved on this device: " + summary + ".",
+            hasPictures ? parsed.categoryPictures : null, importShowPictures);
         } else {
+          var picturesBeforeImport = picturesByCategoryName();
           DATA = normalizeData(candidate);
+          if (hasPictures){
+            replacePicturesFromBackup(parsed.categoryPictures);
+          } else {
+            reattachPicturesByName(picturesBeforeImport);
+          }
+          if (typeof importShowPictures === "boolean"){
+            showPictures = importShowPictures;
+            saveMeta({ showPictures: showPictures });
+          }
+          updatePrice();
           afterDataChange("Backup imported and saved on this device: " + summary +
             ". Your saved orders were kept.", false);
         }
@@ -2074,7 +2431,11 @@ el("reset-btn").addEventListener("click", function(){
         setSettingsMsg("Could not create a safety backup on this device, so nothing was changed. Storage may be full or blocked — export a backup first.", true);
         return;
       }
+      var picturesBeforeReset = picturesByCategoryName();
       DATA = cloneData(SEED_DATA);
+      ensureCategoryIds(DATA);
+      reattachPicturesByName(picturesBeforeReset);
+      updatePrice();
       afterDataChange("Original price list restored and saved on this device. Your previous prices are in the automatic backups under Your data, and your saved orders were kept.", false);
     });
 });

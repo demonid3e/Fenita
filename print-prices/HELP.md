@@ -38,6 +38,12 @@ Tap **Settings** (top right) to:
 - After the first load it works fully **offline**.
 - The app checks for new versions when opened, hourly, and when you return to it. If one is available, a banner appears — tap **Update**. Your data is kept through the update.
 
-## Pictures
+## Category pictures
 
-Each product has a picture frame next to its price. Reference pictures from the supplier will be added there in a future version.
+Settings → Category pictures: upload, replace or remove a picture for each
+category. Pictures are shrunk automatically before saving, stored on this
+device, kept across app updates, and included in the export backup.
+
+The **Show pictures** switch is off by default to save screen space — the
+price card stays compact with no picture frame. Turn it on when you have
+uploaded pictures and the category picture shows next to the price.
